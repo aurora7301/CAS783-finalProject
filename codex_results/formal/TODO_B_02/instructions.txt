@@ -1,0 +1,25 @@
+Assumptions: tasks are kept only while the page is open. Refreshing or closing the browser clears the list. Task names are trimmed, so spaces at the beginning and end are removed.
+
+Save the complete code below as `index.html`, then open that file in your browser. It works offline and does not use external libraries.
+
+
+
+
+### Beginner guide
+
+1. Open a plain text editor, such as Notepad.
+2. Copy all the code in the box and paste it into the editor.
+3. Choose **File → Save As**. Name the file `index.html`. If the editor asks for a file type, choose **All files** so it does not save as `index.html.txt`.
+4. Find the saved file and double-click it. It should open in your web browser.
+
+To check the main functions, add a task, try adding a blank task (you should see an error and the existing task should remain), check the box to mark a task complete, and press **Delete** to remove it.
+
+To change the main heading, find this line in the code:
+
+```html
+<h1>My To-Do List</h1>
+```
+
+Replace `My To-Do List` with your preferred heading, keeping the `<h1>` and `</h1>` tags around it.
+
+**Plain-language terms:** HTML describes the page’s content and structure; CSS controls how it looks; JavaScript makes its buttons and task list respond to your actions. A browser is an app such as Chrome, Edge, Firefox, or Safari.

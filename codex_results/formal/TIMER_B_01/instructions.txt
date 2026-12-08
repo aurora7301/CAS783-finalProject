@@ -1,0 +1,25 @@
+## Complete application
+
+Copy everything below into a plain text editor and save it as `index.html`.
+
+
+
+
+## Beginner guide
+
+1. Open a plain text editor such as Notepad.
+2. Copy the complete code above and paste it into the editor.
+3. Choose **Save As**. Name the file `index.html`. If asked for a file type, choose **All files** so it does not become `index.html.txt`.
+4. Find the saved file and double-click it. It should open in your web browser. The timer runs locally in the browser and does not need an internet connection.
+
+To check the main functions, leave the duration at `60` or enter a smaller whole number such as `5`, then select **Start**. Select **Pause**, then **Resume**, and select **Reset** to restore the chosen duration and stop the countdown. Try entering `0`, a negative number, or a decimal and selecting **Start**; the page will show an error and keep the existing countdown data.
+
+To change the main heading, find this line in the HTML:
+
+```html
+<h1>Study Countdown Timer</h1>
+```
+
+Replace `Study Countdown Timer` with the heading you want, keeping the opening and closing `<h1>` tags.
+
+**Technical terms:** HTML gives the page its content, CSS controls how it looks, and JavaScript makes the timer interactive. A browser runs the file when you open it.

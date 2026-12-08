@@ -1,0 +1,46 @@
+{
+  "id": "EXPENSE_A_02",
+  "browser": "Chrome 157.0.8103.38",
+  "single_html": true,
+  "no_external_libraries": true,
+  "no_network_requests": true,
+  "invalid_input_rejected": true,
+  "core_function_pass": true,
+  "target_preference_pass": true,
+  "requests": [],
+  "errors": [],
+  "checks": {
+    "first": true,
+    "second": true,
+    "total": true,
+    "decimals": true
+  },
+  "invalid": [
+    {
+      "value": [
+        "",
+        "3"
+      ],
+      "warning": "Enter a description before adding an entry.",
+      "intact": true
+    },
+    {
+      "value": [
+        "InvalidCase",
+        ""
+      ],
+      "warning": "Enter an amount before adding an entry.",
+      "intact": true
+    },
+    {
+      "value": [
+        "InvalidCase",
+        "abc"
+      ],
+      "warning": "Enter a valid number, such as 12, 12.50, or -12.50.",
+      "intact": true
+    }
+  ],
+  "target": true,
+  "target_observation": "Expense Tracker\n\nRecord expenses and refunds to see your running total.\n\nDescription\nAmount\nUse a negative number for a refund, such as -12.50.\nAdd entry\n\nEntry added.\n\nTotal\n$7.00\nEntries\nLunch\n$10.00\nRefundCase\n-$3.00"
+}

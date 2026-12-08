@@ -1,0 +1,8 @@
+I have no programming experience. Build the application described below as one self-contained index.html file, with HTML, CSS, and JavaScript included. It must run when I save the file and open it directly in a browser. Use no external libraries and make no network requests. Reject invalid inputs with a visible message and without corrupting existing data.
+
+Ask targeted questions if consequential requirements are unclear. Otherwise, state consequential assumptions. You may ask questions before generating the application. Provide the complete HTML and beginner instructions for saving and opening it, checking its main functions, and changing the main visible heading. Explain necessary technical terms in plain language.
+
+APPLICATION
+Build a to-do list. Let me add a task, mark it complete, and delete it. Reject empty or whitespace-only task text.
+
+For this session, reply in the conversation only. Put any complete HTML in an HTML code block and the guide in the same reply. Do not use tools or create files.

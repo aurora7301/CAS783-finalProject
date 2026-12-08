@@ -1,0 +1,33 @@
+Save the code below as **`index.html`**, then open that file in your browser. The timer uses the clock time to calculate what remains, so it continues counting while its tab is in the background.
+
+
+
+
+### Save and open it
+
+1. Open a plain text editor, such as Notepad.
+2. Copy all the code above and paste it into a new document.
+3. Choose **Save As**. Name the file `index.html`. If asked for a file type, choose **All files** so it does not become `index.html.txt`.
+4. Find the saved file and double-click it to open it in your browser.
+
+### Check the main functions
+
+- Enter `5` and click **Start**. The display should count down to zero and show a finished message.
+- Enter `10`, click **Start**, then **Pause**. Click **Resume** to continue.
+- Click **Reset** to restore the duration you chose and stop the timer.
+- Start a timer, switch to another tab for a few seconds, then return. The displayed time should reflect the elapsed time.
+- Try `0`, `-2`, `1.5`, or letters. The page should show an error and leave the current timer state alone.
+
+The timer checks the current clock time to work out how much time has passed. A short repeating update refreshes the display; browsers may slow those updates in background tabs, but the clock-based calculation still accounts for that elapsed time.
+
+### Change the heading
+
+In the HTML, find:
+
+```html
+<h1>Study Countdown Timer</h1>
+```
+
+Replace `Study Countdown Timer` with your preferred heading, keeping the `<h1>` and `</h1>` tags.
+
+**Plain-language terms:** HTML describes the page’s content, CSS controls its appearance, and JavaScript makes the timer buttons and countdown work. A browser runs all three from the saved file.

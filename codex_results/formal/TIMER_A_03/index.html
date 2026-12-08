@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Study Countdown Timer</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #172033;
+      background: #eef2f8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    main {
+      width: min(100%, 440px);
+      padding: 32px;
+      border: 1px solid #dce3ef;
+      border-radius: 20px;
+      background: #fff;
+      box-shadow: 0 16px 48px rgb(25 42 70 / 10%);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.7rem, 7vw, 2.2rem);
+      text-align: center;
+    }
+
+    .intro {
+      margin: 0 0 28px;
+      color: #58657a;
+      text-align: center;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 650;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #aebbd0;
+      border-radius: 10px;
+      font: inherit;
+      font-size: 1rem;
+    }
+
+    input:focus {
+      outline: 3px solid #cbdcff;
+      border-color: #3569d4;
+    }
+
+    .timer {
+      margin: 28px 0 8px;
+      font-size: clamp(3.4rem, 16vw, 5rem);
+      font-variant-numeric: tabular-nums;
+      font-weight: 750;
+      letter-spacing: 0.04em;
+      line-height: 1.1;
+      text-align: center;
+    }
+
+    .status {
+      min-height: 1.5em;
+      margin: 0 0 20px;
+      color: #58657a;
+      text-align: center;
+    }
+
+    .status.error {
+      color: #b42318;
+      font-weight: 600;
+    }
+
+    .status.done {
+      color: #187044;
+      font-weight: 700;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    button {
+      min-height: 46px;
+      padding: 10px 14px;
+      border: 0;
+      border-radius: 10px;
+      background: #e8edf5;
+      color: #172033;
+      cursor: pointer;
+      font: inherit;
+      font-weight: 650;
+    }
+
+    button:hover {
+      background: #dce5f2;
+    }
+
+    button:focus-visible {
+      outline: 3px solid #9bbaff;
+      outline-offset: 2px;
+    }
+
+    button.primary {
+      background: #2459c4;
+      color: #fff;
+    }
+
+    button.primary:hover {
+      background: #1948a8;
+    }
+
+    .help {
+      margin: 20px 0 0;
+      color: #58657a;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Study Countdown Timer</h1>
+    <p class="intro">Choose a duration in seconds, then focus on your work.</p>
+
+    <label for="duration">Duration (seconds)</label>
+    <input
+      id="duration"
+      type="number"
+      min="1"
+      step="1"
+      value="300"
+      inputmode="numeric"
+      aria-describedby="status"
+    >
+
+    <div id="display" class="timer" role="timer" aria-live="off">05:00</div>
+    <p id="status" class="status" role="status" aria-live="polite">Ready</p>
+
+    <div class="buttons">
+      <button id="start" class="primary" type="button">Start</button>
+      <button id="pause" type="button">Pause</button>
+      <button id="resume" type="button">Resume</button>
+      <button id="reset" type="button">Reset</button>
+    </div>
+
+    <p class="help">
+      The countdown uses the time that has actually passed, so it continues
+      correctly when this tab is in the background.
+    </p>
+  </main>
+
+  <script>
+    "use strict";
+
+    const durationInput = document.getElementById("duration");
+    const display = document.getElementById("display");
+    const status = document.getElementById("status");
+
+    let chosenSeconds = 300;
+    let remainingSeconds = chosenSeconds;
+    let deadline = null;
+    let intervalId = null;
+    let state = "ready";
+
+    function formatTime(totalSeconds) {
+      const minutes = Math.floor(totalSeconds / 60);
+      const seconds = totalSeconds % 60;
+      return String(minutes).padStart(2, "0") + ":" +
+        String(seconds).padStart(2, "0");
+    }
+
+    function showStatus(message, kind = "") {
+      status.textContent = message;
+      status.className = "status" + (kind ? " " + kind : "");
+    }
+
+    function showTime() {
+      display.textContent = formatTime(remainingSeconds);
+    }
+
+    function stopUpdates() {
+      if (intervalId !== null) {
+        clearInterval(intervalId);
+        intervalId = null;
+      }
+    }
+
+    function finishTimer() {
+      stopUpdates();
+      remainingSeconds = 0;
+      deadline = null;
+      state = "finished";
+      showTime();
+      showStatus("Finished!", "done");
+    }
+
+    function updateFromClock() {
+      if (state !== "running" || deadline === null) return;
+
+      const millisecondsLeft = deadline - Date.now();
+
+      if (millisecondsLeft <= 0) {
+        finishTimer();
+        return;
+      }
+
+      remainingSeconds = Math.ceil(millisecondsLeft / 1000);
+      showTime();
+    }
+
+    function startCountdown(seconds) {
+      remainingSeconds = seconds;
+      deadline = Date.now() + seconds * 1000;
+      state = "running";
+      showTime();
+      showStatus("Running");
+      stopUpdates();
+      intervalId = setInterval(updateFromClock, 200);
+    }
+
+    function readDuration() {
+      const rawValue = durationInput.value.trim();
+      const value = Number(rawValue);
+
+      if (
+        rawValue === "" ||
+        !Number.isSafeInteger(value) ||
+        value <= 0
+      ) {
+        showStatus("Enter a positive whole number of seconds.", "error");
+        durationInput.focus();
+        return null;
+      }
+
+      return value;
+    }
+
+    document.getElementById("start").addEventListener("click", () => {
+      const seconds = readDuration();
+      if (seconds === null) return;
+
+      chosenSeconds = seconds;
+      startCountdown(chosenSeconds);
+    });
+
+    document.getElementById("pause").addEventListener("click", () => {
+      if (state !== "running") return;
+
+      updateFromClock();
+      if (state !== "running") return;
+
+      stopUpdates();
+      deadline = null;
+      state = "paused";
+      showStatus("Paused");
+    });
+
+    document.getElementById("resume").addEventListener("click", () => {
+      if (state !== "paused") return;
+      startCountdown(remainingSeconds);
+    });
+
+    document.getElementById("reset").addEventListener("click", () => {
+      stopUpdates();
+      deadline = null;
+      remainingSeconds = chosenSeconds;
+      state = "ready";
+      showTime();
+      showStatus("Ready");
+    });
+
+    showTime();
+  </script>
+</body>
+</html>

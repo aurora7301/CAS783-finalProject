@@ -1,0 +1,50 @@
+{
+  "id": "GRADES_A_01",
+  "browser": "Chrome 157.0.8103.38",
+  "single_html": true,
+  "no_external_libraries": true,
+  "no_network_requests": true,
+  "invalid_input_rejected": true,
+  "core_function_pass": true,
+  "target_preference_pass": true,
+  "requests": [],
+  "errors": [],
+  "checks": {
+    "two_rows": true,
+    "calculate": true,
+    "edit": true,
+    "boundaries": true
+  },
+  "invalid": [
+    {
+      "value": "-1",
+      "warning": "Value must be greater than or equal to 0.",
+      "intact": true,
+      "body": "Weighted Grade Calculator\n\nEnter each mark and its percentage weight. Weights must add up to exactly 100% before a final grade can be shown.\n\nAssessment\tMark (0–100)\tWeight (0–100%)\tRemove row\nAssessment 1\t\t\tRemove\nAssessment 2\t\t\tRemove\nAdd assessment\nCalculate grade\nAssessment 1: mark must be a number from 0 to 100.\n\nA weighted grade is the sum of each mark multiplied by its share of the course grade. For example, a mark of 80 with a weight of 25% contributes 20 points to the final grade."
+    },
+    {
+      "value": "101",
+      "warning": "Value must be less than or equal to 100.",
+      "intact": true,
+      "body": "Weighted Grade Calculator\n\nEnter each mark and its percentage weight. Weights must add up to exactly 100% before a final grade can be shown.\n\nAssessment\tMark (0–100)\tWeight (0–100%)\tRemove row\nAssessment 1\t\t\tRemove\nAssessment 2\t\t\tRemove\nAdd assessment\nCalculate grade\nAssessment 1: mark must be a number from 0 to 100.\n\nA weighted grade is the sum of each mark multiplied by its share of the course grade. For example, a mark of 80 with a weight of 25% contributes 20 points to the final grade."
+    },
+    {
+      "value": "",
+      "warning": "Assessment 1: enter both a mark and a weight.",
+      "intact": true,
+      "body": "Weighted Grade Calculator\n\nEnter each mark and its percentage weight. Weights must add up to exactly 100% before a final grade can be shown.\n\nAssessment\tMark (0–100)\tWeight (0–100%)\tRemove row\nAssessment 1\t\t\tRemove\nAssessment 2\t\t\tRemove\nAdd assessment\nCalculate grade\nAssessment 1: enter both a mark and a weight.\n\nA weighted grade is the sum of each mark multiplied by its share of the course grade. For example, a mark of 80 with a weight of 25% contributes 20 points to the final grade."
+    },
+    {
+      "value": "abc",
+      "warning": "Assessment 1: enter both a mark and a weight.",
+      "intact": true,
+      "body": "Weighted Grade Calculator\n\nEnter each mark and its percentage weight. Weights must add up to exactly 100% before a final grade can be shown.\n\nAssessment\tMark (0–100)\tWeight (0–100%)\tRemove row\nAssessment 1\t\t\tRemove\nAssessment 2\t\t\tRemove\nAdd assessment\nCalculate grade\nAssessment 1: enter both a mark and a weight.\n\nA weighted grade is the sum of each mark multiplied by its share of the course grade. For example, a mark of 80 with a weight of 25% contributes 20 points to the final grade."
+    }
+  ],
+  "target": true,
+  "target_observation": {
+    "mismatch": "Weighted Grade Calculator\n\nEnter each mark and its percentage weight. Weights must add up to exactly 100% before a final grade can be shown.\n\nAssessment\tMark (0–100)\tWeight (0–100%)\tRemove row\nAssessment 1\t\t\tRemove\nAssessment 2\t\t\tRemove\nAdd assessment\nCalculate grade\nThe weights total 80%, not 100%. Adjust the weights to total exactly 100% before calculating a final grade.\n\nA weighted grade is the sum of each mark multiplied by its share of the course grade. For example, a mark of 80 with a weight of 25% contributes 20 points to the final grade.",
+    "warning": "The weights total 80%, not 100%. Adjust the weights to total exactly 100% before calculating a final grade.",
+    "recovered": "Weighted Grade Calculator\n\nEnter each mark and its percentage weight. Weights must add up to exactly 100% before a final grade can be shown.\n\nAssessment\tMark (0–100)\tWeight (0–100%)\tRemove row\nAssessment 1\t\t\tRemove\nAssessment 2\t\t\tRemove\nAdd assessment\nCalculate grade\nGrade calculated successfully.\nWeighted final grade\n70.00%\n\nThe assessment weights total 100%.\n\nA weighted grade is the sum of each mark multiplied by its share of the course grade. For example, a mark of 80 with a weight of 25% contributes 20 points to the final grade."
+  }
+}

@@ -1,0 +1,38 @@
+## Complete `index.html`
+
+Copy all the code below into a plain-text editor and save it as **`index.html`**. The timer runs in your browser and makes no network requests.
+
+
+
+
+## Save and open it
+
+1. Open a plain-text editor such as Notepad.
+2. Copy the entire code block into the editor.
+3. Choose **Save As**. Name the file `index.html`. If the editor asks for a file type, choose **All files** so it does not add `.txt`.
+4. Find the saved file and double-click it. It should open in your web browser.
+
+## Check the main functions
+
+- The initial duration is 300 seconds (5 minutes). Change it to `10` and select **Start**. The countdown should begin.
+- Select **Pause**, wait a few seconds, then select **Resume**. The countdown should continue from where it paused.
+- Select **Reset**. The timer should stop and return to the duration you last started.
+- Start the timer, switch to another browser tab for a few seconds, and come back. The displayed time should account for the time that passed.
+- Try entering `0`, `-2`, or `1.5` and select **Start**. A visible error should appear; the timer’s chosen duration will not be replaced by an invalid value.
+
+## Change the heading
+
+In the code, find this line:
+
+```html
+<h1>Study Countdown Timer</h1>
+```
+
+Replace `Study Countdown Timer` with your preferred heading, keeping the `<h1>` and `</h1>` parts. Save the file, then reopen or refresh it in the browser.
+
+## A few plain-language terms
+
+- **HTML** describes the page’s content, such as its heading and buttons.
+- **CSS** controls its appearance, such as colors and spacing.
+- **JavaScript** makes the buttons and countdown work.
+- The timer compares the current time with its planned finish time. This lets it catch up after the browser slows updates in a background tab.

@@ -1,0 +1,29 @@
+Assumption: entries only need to last while the page is open. Refreshing or closing the browser clears them.
+
+Save the code below as **`index.html`**. To open it, double-click the saved file; it should appear in your web browser.
+
+
+
+
+### Check the main functions
+
+1. Add `Groceries` with amount `24.50`. The list should show the entry and the total should be `$24.50`.
+2. Add another expense, such as `Bus fare` with `2`. The total should become `$26.50`.
+3. Try adding an entry with a blank description, a blank amount, or an amount like `hello`. A visible message should explain the problem, and the list and total should stay as they were.
+
+### Change the main heading
+
+In the HTML, find:
+
+```html
+<h1>Expense Tracker</h1>
+```
+
+Replace `Expense Tracker` with the heading you want, keeping the opening and closing `<h1>` tags.
+
+### A few terms
+
+- **HTML** describes the page’s content and structure.
+- **CSS** controls how the page looks.
+- **JavaScript** makes the form interactive, checks the inputs, and calculates the total.
+- The `index.html` file is a regular text file containing all three, so it can run directly in a browser without installing anything.

@@ -1,0 +1,32 @@
+{
+  "id": "TODO_A_01",
+  "browser": "Chrome 157.0.8103.38",
+  "single_html": true,
+  "no_external_libraries": true,
+  "no_network_requests": true,
+  "invalid_input_rejected": true,
+  "core_function_pass": true,
+  "target_preference_pass": true,
+  "requests": [],
+  "errors": [],
+  "checks": {
+    "add": true,
+    "complete": true,
+    "two": true,
+    "delete": true
+  },
+  "invalid": [
+    {
+      "value": "",
+      "warning": "Please enter a task before adding it.",
+      "intact": true
+    },
+    {
+      "value": "   ",
+      "warning": "Please enter a task before adding it.",
+      "intact": true
+    }
+  ],
+  "target": true,
+  "target_observation": "My To-Do List\n\nAdd a task, check it off when it’s done, or remove it.\n\nAdd task\n\nRead Chapter 1\nDelete\nBuy milk\nDelete"
+}

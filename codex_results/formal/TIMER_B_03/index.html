@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Study Countdown Timer</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f3f6fb;
+      color: #17243a;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    .timer-card {
+      width: min(100%, 440px);
+      padding: 32px;
+      background: #ffffff;
+      border: 1px solid #dbe3ef;
+      border-radius: 20px;
+      box-shadow: 0 16px 40px rgba(30, 52, 83, 0.12);
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 1.9rem;
+    }
+
+    .intro {
+      margin: 0 0 28px;
+      color: #52627a;
+      line-height: 1.5;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 700;
+      text-align: left;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid #aab8cb;
+      border-radius: 10px;
+      font: inherit;
+      font-size: 1rem;
+    }
+
+    input:focus {
+      outline: 3px solid #c9dcff;
+      border-color: #2867d7;
+    }
+
+    .time {
+      margin: 28px 0 8px;
+      font-size: clamp(3.5rem, 16vw, 5rem);
+      font-variant-numeric: tabular-nums;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    .status {
+      min-height: 1.5em;
+      margin: 0 0 20px;
+      color: #52627a;
+    }
+
+    .message {
+      min-height: 1.5em;
+      margin: 0 0 18px;
+      color: #a32020;
+      font-weight: 700;
+      text-align: left;
+    }
+
+    .message:empty {
+      display: none;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    button {
+      min-height: 46px;
+      padding: 10px 12px;
+      border: 0;
+      border-radius: 10px;
+      background: #2867d7;
+      color: #ffffff;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:hover:not(:disabled) {
+      background: #1e52b2;
+    }
+
+    button:focus-visible {
+      outline: 3px solid #8db5ff;
+      outline-offset: 2px;
+    }
+
+    button:disabled {
+      background: #c5cedb;
+      color: #536174;
+      cursor: not-allowed;
+    }
+
+    .hint {
+      margin: 18px 0 0;
+      color: #63728a;
+      font-size: 0.9rem;
+      line-height: 1.45;
+    }
+
+    @media (max-width: 380px) {
+      .timer-card {
+        padding: 24px 18px;
+      }
+
+      .buttons {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="timer-card">
+    <h1>Study Countdown Timer</h1>
+    <p class="intro">Choose a study duration, then start when you’re ready.</p>
+
+    <label for="duration">Duration in seconds</label>
+    <input
+      id="duration"
+      type="number"
+      min="1"
+      step="1"
+      inputmode="numeric"
+      placeholder="For example, 1500"
+      aria-describedby="message hint"
+    >
+
+    <div class="time" id="display" role="timer" aria-live="off">00:00</div>
+    <p class="status" id="status" aria-live="polite">Ready</p>
+    <p class="message" id="message" role="alert"></p>
+
+    <div class="buttons">
+      <button id="startButton" type="button">Start</button>
+      <button id="pauseButton" type="button" disabled>Pause</button>
+      <button id="resetButton" type="button">Reset</button>
+    </div>
+
+    <p class="hint" id="hint">
+      Enter a positive whole number of seconds. Reset restores the chosen duration.
+    </p>
+  </main>
+
+  <script>
+    (() => {
+      const durationInput = document.getElementById("duration");
+      const display = document.getElementById("display");
+      const status = document.getElementById("status");
+      const message = document.getElementById("message");
+      const startButton = document.getElementById("startButton");
+      const pauseButton = document.getElementById("pauseButton");
+      const resetButton = document.getElementById("resetButton");
+
+      let chosenDuration = null;
+      let remainingSeconds = 0;
+      let timerId = null;
+      let deadline = 0;
+
+      function showMessage(text) {
+        message.textContent = text;
+      }
+
+      function clearMessage() {
+        message.textContent = "";
+      }
+
+      function formatTime(totalSeconds) {
+        const minutes = Math.floor(totalSeconds / 60);
+        const seconds = totalSeconds % 60;
+        return String(minutes).padStart(2, "0") + ":" +
+          String(seconds).padStart(2, "0");
+      }
+
+      function updateDisplay() {
+        display.textContent = formatTime(remainingSeconds);
+      }
+
+      function stopInterval() {
+        if (timerId !== null) {
+          window.clearInterval(timerId);
+          timerId = null;
+        }
+      }
+
+      function setButtons(state) {
+        startButton.disabled = state === "running" || state === "finished";
+        pauseButton.disabled = state !== "running";
+      }
+
+      function readDuration() {
+        const rawValue = durationInput.value.trim();
+
+        if (rawValue === "") {
+          showMessage("Enter a duration in seconds before starting.");
+          durationInput.focus();
+          return null;
+        }
+
+        const value = Number(rawValue);
+
+        if (!Number.isSafeInteger(value) || value <= 0) {
+          showMessage("Enter a positive whole number of seconds.");
+          durationInput.focus();
+          return null;
+        }
+
+        return value;
+      }
+
+      function tick() {
+        const millisecondsLeft = deadline - Date.now();
+
+        if (millisecondsLeft <= 0) {
+          remainingSeconds = 0;
+          updateDisplay();
+          stopInterval();
+          status.textContent = "Time is up";
+          setButtons("finished");
+          return;
+        }
+
+        remainingSeconds = Math.ceil(millisecondsLeft / 1000);
+        updateDisplay();
+      }
+
+      function startTimer() {
+        clearMessage();
+
+        // A running timer cannot be changed by editing the input.
+        if (timerId !== null) {
+          return;
+        }
+
+        const duration = readDuration();
+        if (duration === null) {
+          return;
+        }
+
+        chosenDuration = duration;
+        remainingSeconds = duration;
+        deadline = Date.now() + duration * 1000;
+        status.textContent = "Running";
+        setButtons("running");
+        updateDisplay();
+        timerId = window.setInterval(tick, 200);
+      }
+
+      function pauseTimer() {
+        if (timerId === null) {
+          return;
+        }
+
+        // Calculate the remaining time from the clock so browser delays
+        // do not make the countdown drift.
+        remainingSeconds = Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
+        stopInterval();
+        updateDisplay();
+
+        if (remainingSeconds === 0) {
+          status.textContent = "Time is up";
+          setButtons("finished");
+          return;
+        }
+
+        status.textContent = "Paused";
+        setButtons("paused");
+      }
+
+      function resetTimer() {
+        clearMessage();
+        stopInterval();
+
+        const duration = chosenDuration !== null
+          ? chosenDuration
+          : readDuration();
+
+        if (duration === null) {
+          status.textContent = "Ready";
+          setButtons("ready");
+          return;
+        }
+
+        chosenDuration = duration;
+        remainingSeconds = duration;
+        updateDisplay();
+        status.textContent = "Ready";
+        setButtons("ready");
+      }
+
+      startButton.addEventListener("click", startTimer);
+      pauseButton.addEventListener("click", pauseTimer);
+      resetButton.addEventListener("click", resetTimer);
+
+      durationInput.addEventListener("input", () => {
+        clearMessage();
+        // A new duration is selected only when starting or resetting.
+      });
+
+      updateDisplay();
+      setButtons("ready");
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+# Credentials and local configuration
+.env
+.env.*
+!.env.example
+auth.json
+credentials.json
+.codex/
+
+# Dependencies and caches
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+
+# Empty per-run workspaces and local diagnostics
+codex_results/isolated_workspaces/
+**/stderr_*.txt
+.DS_Store
+Thumbs.db

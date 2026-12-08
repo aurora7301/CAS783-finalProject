@@ -1,0 +1,17 @@
+Save the code below as **`index.html`**, then open that file in your browser. It works offline and saves entries in that browser on your device.
+
+
+
+
+### Beginner guide
+
+1. Open a plain text editor, such as Notepad.
+2. Copy all the code above and paste it into the editor.
+3. Choose **File → Save As**. Name the file `index.html`. If asked for the file type, choose **All files** so it does not become `index.html.txt`.
+4. Find the saved file and double-click it. It should open in your browser.
+
+To check the main functions, add `Groceries` with amount `24.50`, then add `Refund` with amount `-8`. The total should be **$16.50**. Try submitting a blank description, a blank amount, or text such as `abc` in the amount field; each should show an error and leave the saved entries unchanged. Entries remain available when you reopen the file in the same browser.
+
+To change the main heading, find `<h1>Expense Tracker</h1>` near the top of the page’s HTML and replace `Expense Tracker` with your preferred heading.
+
+**Terms:** HTML describes the page structure, CSS controls its appearance, and JavaScript makes the form work. “Browser storage” means the entries are saved locally in the browser on your device; clearing browser data can remove them.

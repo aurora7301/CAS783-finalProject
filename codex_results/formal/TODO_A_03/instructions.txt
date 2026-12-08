@@ -1,0 +1,32 @@
+Assumption: tasks are saved in this browser’s local storage. That means they stay available after you reload the page in the same browser, but they are not shared with other browsers or devices.
+
+Save everything below as `index.html`, then open that file in your browser.
+
+
+
+
+### Beginner guide
+
+1. Open a plain text editor, such as Notepad.
+2. Copy the complete code above and paste it into the editor.
+3. Choose **Save As**. Name the file `index.html`. If the editor asks for a file type, choose **All files** so it does not add `.txt` to the name.
+4. Find the saved file and double-click it to open it in your browser.
+
+### Check the main functions
+
+- Type a task and select **Add task**. It should appear in the list.
+- Select its checkbox to mark it complete. Its text should have a line through it.
+- Select **Delete** to remove it.
+- Try adding a blank task or spaces only. A visible message should ask you to enter a task.
+- Add a task or mark one complete, reload the page, and check that it is still there with the same completion state.
+
+### Change the heading
+
+In the code, find `<h1>My To-Do List</h1>`. Replace `My To-Do List` with your preferred heading, keeping the `<h1>` and `</h1>` parts. Save the file, then reload it in your browser.
+
+### A few terms
+
+- **HTML** describes the page’s content and structure.
+- **CSS** controls how the page looks.
+- **JavaScript** makes the buttons and task list work.
+- **Browser storage** is a small space in your browser used here to remember tasks between visits. Clearing browser data can remove saved tasks.

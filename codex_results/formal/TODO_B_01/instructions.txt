@@ -1,0 +1,26 @@
+Assumptions: tasks only need to stay saved while the page is open; reloading the file starts a fresh list. Tasks appear in the order you add them.
+
+Copy everything in the code block into a plain-text editor and save it as `index.html`. Make sure the filename ends in `.html`, not `.txt`.
+
+
+
+
+### Save and open it
+
+1. Open a plain-text editor, such as Notepad.
+2. Copy the entire code block above and paste it into the editor.
+3. Choose **Save As**. Name the file `index.html`. If the editor asks for a file type, choose **All files** so it does not add `.txt`.
+4. Find the saved file and double-click it. It should open in your web browser.
+
+### Check the main functions
+
+- Type a task and choose **Add task**. The task should appear in the list.
+- Try adding an empty task or one containing only spaces. A visible message should ask you to enter a task; your existing tasks should remain.
+- Check a task’s box to mark it complete. Its text will appear crossed out.
+- Choose **Delete** to remove a task.
+
+### Change the heading
+
+In the code, find `<h1>My To-Do List</h1>`. Replace `My To-Do List` with your preferred heading, keeping the `<h1>` and `</h1>` parts. Save the file and reopen it, or refresh it in your browser.
+
+**Plain-language terms:** HTML gives the page its content and structure. CSS controls how it looks. JavaScript makes the buttons and task list work. A browser is an app such as Chrome, Edge, Firefox, or Safari.

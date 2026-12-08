@@ -1,0 +1,277 @@
+Save the code below as **`index.html`**, then open that file in your browser. It works offline and saves entries in that browser on your device.
+
+```html
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Expense Tracker</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #17211c;
+      background: #f3f6f4;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 40px 16px;
+    }
+
+    main {
+      width: min(100%, 620px);
+      margin: 0 auto;
+      padding: 30px;
+      background: #fff;
+      border: 1px solid #dce5df;
+      border-radius: 16px;
+      box-shadow: 0 12px 32px rgb(24 50 35 / 8%);
+    }
+
+    h1 { margin: 0 0 8px; font-size: 1.9rem; }
+    .intro { margin: 0 0 24px; color: #53635a; }
+
+    form {
+      display: grid;
+      grid-template-columns: 1fr 150px auto;
+      gap: 12px;
+      align-items: end;
+    }
+
+    label { display: grid; gap: 6px; font-size: 0.9rem; font-weight: 600; }
+
+    input, button {
+      min-height: 44px;
+      border-radius: 8px;
+      font: inherit;
+    }
+
+    input {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #aebdb3;
+      background: #fff;
+      color: inherit;
+    }
+
+    input:focus {
+      outline: 3px solid #b8e2c7;
+      border-color: #287747;
+    }
+
+    button {
+      padding: 9px 16px;
+      border: 0;
+      background: #176b3a;
+      color: white;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:hover { background: #10552d; }
+
+    .message {
+      min-height: 24px;
+      margin: 12px 0 0;
+      color: #a32121;
+      font-size: 0.92rem;
+    }
+
+    h2 { margin: 22px 0 12px; font-size: 1.2rem; }
+
+    ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid #e3e9e5;
+    }
+
+    li {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 13px 2px;
+      border-bottom: 1px solid #e3e9e5;
+      overflow-wrap: anywhere;
+    }
+
+    .amount { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .refund { color: #176b3a; }
+
+    .empty { color: #6b776f; }
+    .total {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 2px solid #dce5df;
+      font-size: 1.2rem;
+      font-weight: 750;
+    }
+
+    @media (max-width: 560px) {
+      body { padding: 20px 12px; }
+      main { padding: 22px 18px; }
+      form { grid-template-columns: 1fr 1fr; }
+      form button { grid-column: 1 / -1; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Expense Tracker</h1>
+    <p class="intro">Add an expense or refund to keep track of your spending.</p>
+
+    <form id="entry-form" novalidate>
+      <label for="description">
+        Description
+        <input id="description" name="description" type="text"
+               placeholder="e.g. Groceries" autocomplete="off">
+      </label>
+
+      <label for="amount">
+        Amount
+        <input id="amount" name="amount" type="text" inputmode="decimal"
+               placeholder="e.g. 24.50 or -8.00" autocomplete="off">
+      </label>
+
+      <button type="submit">Add entry</button>
+    </form>
+
+    <p id="message" class="message" role="alert" aria-live="polite"></p>
+
+    <section aria-labelledby="entries-heading">
+      <h2 id="entries-heading">Entries</h2>
+      <ul id="entries"></ul>
+      <p id="empty-state" class="empty">No entries yet.</p>
+    </section>
+
+    <div class="total">
+      <span>Total</span>
+      <span id="total">$0.00</span>
+    </div>
+  </main>
+
+  <script>
+    "use strict";
+
+    const STORAGE_KEY = "simple-expense-tracker-entries";
+    const form = document.getElementById("entry-form");
+    const descriptionInput = document.getElementById("description");
+    const amountInput = document.getElementById("amount");
+    const message = document.getElementById("message");
+    const entriesList = document.getElementById("entries");
+    const emptyState = document.getElementById("empty-state");
+    const totalDisplay = document.getElementById("total");
+
+    let entries = [];
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved !== null) {
+        const parsed = JSON.parse(saved);
+        if (Array.isArray(parsed) && parsed.every(entry =>
+          entry &&
+          typeof entry.description === "string" &&
+          typeof entry.amount === "number" &&
+          Number.isFinite(entry.amount)
+        )) {
+          entries = parsed;
+        }
+      }
+    } catch {
+      // If saved data cannot be read, start with an empty list.
+    }
+
+    function formatAmount(amount) {
+      return (amount < 0 ? "−$" : "$") + Math.abs(amount).toFixed(2);
+    }
+
+    function render() {
+      entriesList.replaceChildren();
+      let total = 0;
+
+      for (const entry of entries) {
+        total += entry.amount;
+
+        const item = document.createElement("li");
+        const description = document.createElement("span");
+        const amount = document.createElement("span");
+
+        description.textContent = entry.description;
+        amount.textContent = formatAmount(entry.amount);
+        amount.className = "amount" + (entry.amount < 0 ? " refund" : "");
+
+        item.append(description, amount);
+        entriesList.append(item);
+      }
+
+      emptyState.hidden = entries.length > 0;
+      totalDisplay.textContent = formatAmount(total);
+    }
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      message.textContent = "";
+
+      const description = descriptionInput.value.trim();
+      const amountText = amountInput.value.trim();
+
+      if (!description) {
+        message.textContent = "Enter a description before adding an entry.";
+        descriptionInput.focus();
+        return;
+      }
+
+      if (!amountText) {
+        message.textContent = "Enter an amount. Use a negative number for a refund.";
+        amountInput.focus();
+        return;
+      }
+
+      const amount = Number(amountText);
+      if (!Number.isFinite(amount)) {
+        message.textContent = "Enter a valid number, such as 12.50 or -8.";
+        amountInput.focus();
+        return;
+      }
+
+      const updatedEntries = [...entries, { description, amount }];
+
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(updatedEntries));
+      } catch {
+        message.textContent = "Could not save this entry in the browser. Existing entries were kept.";
+        return;
+      }
+
+      entries = updatedEntries;
+      render();
+      form.reset();
+      descriptionInput.focus();
+    });
+
+    render();
+  </script>
+</body>
+</html>
+```
+
+### Beginner guide
+
+1. Open a plain text editor, such as Notepad.
+2. Copy all the code above and paste it into the editor.
+3. Choose **File → Save As**. Name the file `index.html`. If asked for the file type, choose **All files** so it does not become `index.html.txt`.
+4. Find the saved file and double-click it. It should open in your browser.
+
+To check the main functions, add `Groceries` with amount `24.50`, then add `Refund` with amount `-8`. The total should be **$16.50**. Try submitting a blank description, a blank amount, or text such as `abc` in the amount field; each should show an error and leave the saved entries unchanged. Entries remain available when you reopen the file in the same browser.
+
+To change the main heading, find `<h1>Expense Tracker</h1>` near the top of the page’s HTML and replace `Expense Tracker` with your preferred heading.
+
+**Terms:** HTML describes the page structure, CSS controls its appearance, and JavaScript makes the form work. “Browser storage” means the entries are saved locally in the browser on your device; clearing browser data can remove them.

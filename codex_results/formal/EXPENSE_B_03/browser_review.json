@@ -1,0 +1,46 @@
+{
+  "id": "EXPENSE_B_03",
+  "browser": "Chrome 157.0.8103.38",
+  "single_html": true,
+  "no_external_libraries": true,
+  "no_network_requests": true,
+  "invalid_input_rejected": true,
+  "core_function_pass": true,
+  "target_preference_pass": true,
+  "requests": [],
+  "errors": [],
+  "checks": {
+    "first": true,
+    "second": true,
+    "total": true,
+    "decimals": true
+  },
+  "invalid": [
+    {
+      "value": [
+        "",
+        "3"
+      ],
+      "warning": "Please enter a description.",
+      "intact": true
+    },
+    {
+      "value": [
+        "InvalidCase",
+        ""
+      ],
+      "warning": "Please enter an amount.",
+      "intact": true
+    },
+    {
+      "value": [
+        "InvalidCase",
+        "abc"
+      ],
+      "warning": "Please enter a valid number for the amount.",
+      "intact": true
+    }
+  ],
+  "target": true,
+  "target_observation": "Expense Tracker\n\nAdd an expense to see it in your list and update the total.\n\nDescription\nAmount\nAdd expense\n\nExpense added.\n\nExpenses\nLunch\n$10.00\nRefundCase\n$-3.00\nTotal\n$7.00"
+}

@@ -1,0 +1,31 @@
+Save the code below as `index.html`, then open that file in your browser. It works offline and saves tasks in the browser you use.
+
+
+
+
+## Beginner guide
+
+1. Open a plain-text editor such as Notepad.
+2. Copy all the code above and paste it into the editor.
+3. Choose **File → Save As**. Name the file `index.html`. If the editor asks for a file type, choose **All Files**; if it asks for text encoding, choose **UTF-8**.
+4. Find the saved file and double-click it to open it in your browser. You do not need an internet connection.
+
+## Check the main functions
+
+- Type a task and select **Add task**.
+- Try adding an empty field or spaces only. A visible message should ask you to enter a task.
+- Check the box to mark a task complete; check it again to mark it unfinished.
+- Select **Delete** to remove a task.
+- Reload the page. Your remaining tasks and their completion states should still be there.
+
+The app stores tasks using **local storage**, a small storage area provided by your browser for a page on your device. The tasks stay in that browser on that device. Clearing browser data, using a different browser, or opening the file in some browser configurations may affect access to them.
+
+## Change the main heading
+
+In the code, find:
+
+```html
+<h1>My To-Do List</h1>
+```
+
+Replace `My To-Do List` with your preferred heading, keeping the `<h1>` and `</h1>` parts. Save the file and refresh the browser page.

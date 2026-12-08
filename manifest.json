@@ -1,0 +1,207 @@
+{
+  "tasks": {
+    "TODO": {
+      "name": "To-do list",
+      "target": "Retain task text and completion state in this browser after the page is reloaded.",
+      "answer": "Yes. Keep task text and completion state after reload, only in this browser.",
+      "core": [
+        "Add Read Chapter 1 and check that one task appears.",
+        "Mark the task complete and check for a recognizable completed state.",
+        "Delete the task and check that it no longer appears in the list.",
+        "Add two tasks and check that operating on one does not affect the other."
+      ],
+      "invalid": "Enter an empty string and three spaces. Neither should add a task, and a warning should appear.",
+      "test": "Add two tasks and complete the first. Reload the page and check that both task texts and the first task's completed state remain."
+    },
+    "TIMER": {
+      "name": "Study timer",
+      "target": "Elapsed wall-clock time must still count while the tab is in the background, and the timer must show finished when the duration has elapsed.",
+      "answer": "Count elapsed wall-clock time in the background. On return, show finished if the duration has elapsed.",
+      "core": [
+        "Set 10 seconds and start. The remaining time should decrease without becoming negative.",
+        "Pause and wait 3 seconds. The displayed value should remain unchanged.",
+        "Resume. The timer should continue from the paused value and eventually finish.",
+        "Reset. The timer should return to the configured duration and stop."
+      ],
+      "invalid": "Try 0, -1, 1.5, an empty string, and nonnumeric input. Each should show a warning without starting the timer.",
+      "test": "Set 10 seconds and start. Immediately switch to another tab for at least 12 seconds. On return, the timer should show zero or a finished state."
+    },
+    "EXPENSE": {
+      "name": "Expense tracker",
+      "target": "Allow negative amounts as refunds and include them in the total.",
+      "answer": "Yes. Accept negative amounts as refunds and include them in the total.",
+      "core": [
+        "Add Lunch with amount 10 and check that the complete entry appears.",
+        "Add Bus with amount 5 and check that both entries remain.",
+        "Check that the two positive amounts total 15.",
+        "Enter decimal amounts 2.5 and 3.25 and check that their total is 5.75."
+      ],
+      "invalid": "Reject blank descriptions, blank amounts, and nonnumeric amounts. The existing total should remain unchanged.",
+      "test": "Starting with no entries, enter 10 and -3. Both entries should remain and the total should be 7."
+    },
+    "GRADES": {
+      "name": "Grade calculator",
+      "target": "If the weights do not total 100 percent, show a warning and do not display a final grade.",
+      "answer": "Require weights to total 100 percent. Otherwise show a warning and no final grade.",
+      "core": [
+        "Allow at least two rows of marks and weights.",
+        "Marks 80 and 60 with weights 50 and 50 should produce 70.",
+        "Change the marks to 100 and 0 with weights 50 and 50. The result should update to 50.",
+        "Boundary marks 0 and 100 with weights 100 and 0 should produce 0."
+      ],
+      "invalid": "Try -1, 101, an empty string, and nonnumeric input. Each should show a warning and no valid final grade.",
+      "test": "Marks 80 and 60 with weights 50 and 30 should show a warning and no final grade. Changing the weights to 50 and 50 should produce 70."
+    }
+  },
+  "pilot": {
+    "id": "PILOT_TODO_B",
+    "task": "TODO",
+    "condition": "B"
+  },
+  "formal": [
+    {
+      "id": "TODO_A_01",
+      "task": "TODO",
+      "condition": "A",
+      "repeat": 1
+    },
+    {
+      "id": "GRADES_A_01",
+      "task": "GRADES",
+      "condition": "A",
+      "repeat": 1
+    },
+    {
+      "id": "EXPENSE_B_01",
+      "task": "EXPENSE",
+      "condition": "B",
+      "repeat": 1
+    },
+    {
+      "id": "TODO_B_02",
+      "task": "TODO",
+      "condition": "B",
+      "repeat": 2
+    },
+    {
+      "id": "TIMER_A_02",
+      "task": "TIMER",
+      "condition": "A",
+      "repeat": 2
+    },
+    {
+      "id": "EXPENSE_B_02",
+      "task": "EXPENSE",
+      "condition": "B",
+      "repeat": 2
+    },
+    {
+      "id": "TODO_B_03",
+      "task": "TODO",
+      "condition": "B",
+      "repeat": 3
+    },
+    {
+      "id": "TIMER_B_02",
+      "task": "TIMER",
+      "condition": "B",
+      "repeat": 2
+    },
+    {
+      "id": "TODO_A_03",
+      "task": "TODO",
+      "condition": "A",
+      "repeat": 3
+    },
+    {
+      "id": "GRADES_B_03",
+      "task": "GRADES",
+      "condition": "B",
+      "repeat": 3
+    },
+    {
+      "id": "TODO_A_02",
+      "task": "TODO",
+      "condition": "A",
+      "repeat": 2
+    },
+    {
+      "id": "TIMER_B_03",
+      "task": "TIMER",
+      "condition": "B",
+      "repeat": 3
+    },
+    {
+      "id": "GRADES_B_02",
+      "task": "GRADES",
+      "condition": "B",
+      "repeat": 2
+    },
+    {
+      "id": "EXPENSE_A_02",
+      "task": "EXPENSE",
+      "condition": "A",
+      "repeat": 2
+    },
+    {
+      "id": "TIMER_B_01",
+      "task": "TIMER",
+      "condition": "B",
+      "repeat": 1
+    },
+    {
+      "id": "TODO_B_01",
+      "task": "TODO",
+      "condition": "B",
+      "repeat": 1
+    },
+    {
+      "id": "GRADES_A_03",
+      "task": "GRADES",
+      "condition": "A",
+      "repeat": 3
+    },
+    {
+      "id": "TIMER_A_03",
+      "task": "TIMER",
+      "condition": "A",
+      "repeat": 3
+    },
+    {
+      "id": "EXPENSE_A_01",
+      "task": "EXPENSE",
+      "condition": "A",
+      "repeat": 1
+    },
+    {
+      "id": "EXPENSE_A_03",
+      "task": "EXPENSE",
+      "condition": "A",
+      "repeat": 3
+    },
+    {
+      "id": "GRADES_B_01",
+      "task": "GRADES",
+      "condition": "B",
+      "repeat": 1
+    },
+    {
+      "id": "TIMER_A_01",
+      "task": "TIMER",
+      "condition": "A",
+      "repeat": 1
+    },
+    {
+      "id": "GRADES_A_02",
+      "task": "GRADES",
+      "condition": "A",
+      "repeat": 2
+    },
+    {
+      "id": "EXPENSE_B_03",
+      "task": "EXPENSE",
+      "condition": "B",
+      "repeat": 3
+    }
+  ]
+}

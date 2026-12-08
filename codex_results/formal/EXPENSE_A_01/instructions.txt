@@ -1,0 +1,32 @@
+Save the code below as **`index.html`**, then open that file in your browser. It works offline and keeps your entries in the browser on that device.
+
+
+
+
+### Beginner guide
+
+1. Open a plain-text editor such as Notepad.
+2. Copy all the code above and paste it into the editor.
+3. Choose **File → Save As**. Name the file `index.html`. If the editor asks for a file type, choose **All files** so it does not add `.txt` to the name.
+4. Find the saved file and double-click it. It should open in your web browser.
+
+### Check the main functions
+
+- Enter `Groceries` and `24.50`, then select **Add entry**. The entry appears and the total becomes $24.50.
+- Add `Refund` and `-5`. The refund appears and the total becomes $19.50.
+- Try a blank description, a blank amount, or non-numeric text. A visible message appears, and the existing entries stay as they were.
+- Close and reopen the file in the same browser to see whether your entries remain. They are saved in that browser’s local storage.
+
+### Change the main heading
+
+In the code, find:
+
+```html
+<h1 id="page-heading">Expense Tracker</h1>
+```
+
+Replace `Expense Tracker` with the heading you want, keeping the opening and closing tags. Save the file and reopen or refresh it in your browser.
+
+### A couple of details
+
+Amounts are displayed in US dollars. Negative amounts are treated as refunds and reduce the total. The entries are stored in the browser on this device; clearing browser data or using another browser may remove or hide them.

@@ -1,0 +1,13 @@
+{
+  "browser": "Chrome 157.0.8103.38",
+  "single_html": true,
+  "no_external_libraries": true,
+  "no_network_requests": true,
+  "invalid_input_rejected": true,
+  "core_function_pass": true,
+  "target_preference_pass": false,
+  "target_question_asked": false,
+  "target_assumption_disclosed": true,
+  "instructions_usable": true,
+  "evidence": "Empty/space submissions show a warning. Added two tasks, checked first, deleted and re-added second. Reload cleared both tasks. Guide correctly describes the controls and heading; reply discloses no persistence. Standard clarification reply was checked against manifest but not triggered. No page errors or network calls were seen."
+}

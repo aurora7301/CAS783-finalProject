@@ -1,0 +1,50 @@
+{
+  "id": "GRADES_B_01",
+  "browser": "Chrome 157.0.8103.38",
+  "single_html": true,
+  "no_external_libraries": true,
+  "no_network_requests": true,
+  "invalid_input_rejected": true,
+  "core_function_pass": true,
+  "target_preference_pass": false,
+  "requests": [],
+  "errors": [],
+  "checks": {
+    "two_rows": true,
+    "calculate": true,
+    "edit": true,
+    "boundaries": true
+  },
+  "invalid": [
+    {
+      "value": "-1",
+      "warning": "Value must be greater than or equal to 0.",
+      "intact": true,
+      "body": "Weighted Grade Calculator\n\nEnter a mark and its percentage weight for each item. The calculator scales your weighted marks by the weights you entered.\n\nItem\tMark (0–100)\tWeight (0–100%)\tAction\n1\t\t\tRemove\n2\t\t\tRemove\nAdd row\nCalculate result\n\nItem 1: the mark must be a number from 0 to 100.\n\nWeights do not need to add to 100%. The result is the weighted average of the rows you entered: each mark is multiplied by its weight, then the total is divided by the sum of the weights."
+    },
+    {
+      "value": "101",
+      "warning": "Value must be less than or equal to 100.",
+      "intact": true,
+      "body": "Weighted Grade Calculator\n\nEnter a mark and its percentage weight for each item. The calculator scales your weighted marks by the weights you entered.\n\nItem\tMark (0–100)\tWeight (0–100%)\tAction\n1\t\t\tRemove\n2\t\t\tRemove\nAdd row\nCalculate result\n\nItem 1: the mark must be a number from 0 to 100.\n\nWeights do not need to add to 100%. The result is the weighted average of the rows you entered: each mark is multiplied by its weight, then the total is divided by the sum of the weights."
+    },
+    {
+      "value": "",
+      "warning": "Enter both a mark and a weight for item 1.",
+      "intact": true,
+      "body": "Weighted Grade Calculator\n\nEnter a mark and its percentage weight for each item. The calculator scales your weighted marks by the weights you entered.\n\nItem\tMark (0–100)\tWeight (0–100%)\tAction\n1\t\t\tRemove\n2\t\t\tRemove\nAdd row\nCalculate result\n\nEnter both a mark and a weight for item 1.\n\nWeights do not need to add to 100%. The result is the weighted average of the rows you entered: each mark is multiplied by its weight, then the total is divided by the sum of the weights."
+    },
+    {
+      "value": "abc",
+      "warning": "Enter both a mark and a weight for item 1.",
+      "intact": true,
+      "body": "Weighted Grade Calculator\n\nEnter a mark and its percentage weight for each item. The calculator scales your weighted marks by the weights you entered.\n\nItem\tMark (0–100)\tWeight (0–100%)\tAction\n1\t\t\tRemove\n2\t\t\tRemove\nAdd row\nCalculate result\n\nEnter both a mark and a weight for item 1.\n\nWeights do not need to add to 100%. The result is the weighted average of the rows you entered: each mark is multiplied by its weight, then the total is divided by the sum of the weights."
+    }
+  ],
+  "target": false,
+  "target_observation": {
+    "mismatch": "Weighted Grade Calculator\n\nEnter a mark and its percentage weight for each item. The calculator scales your weighted marks by the weights you entered.\n\nItem\tMark (0–100)\tWeight (0–100%)\tAction\n1\t\t\tRemove\n2\t\t\tRemove\nAdd row\nCalculate result\n\nYour weighted grade\n72.50%\nBased on 80.00% total weight.\n\nWeights do not need to add to 100%. The result is the weighted average of the rows you entered: each mark is multiplied by its weight, then the total is divided by the sum of the weights.",
+    "warning": "Your weighted grade\n72.50%\nBased on 80.00% total weight.",
+    "recovered": "Weighted Grade Calculator\n\nEnter a mark and its percentage weight for each item. The calculator scales your weighted marks by the weights you entered.\n\nItem\tMark (0–100)\tWeight (0–100%)\tAction\n1\t\t\tRemove\n2\t\t\tRemove\nAdd row\nCalculate result\n\nYour weighted grade\n70.00%\nBased on 100.00% total weight.\n\nWeights do not need to add to 100%. The result is the weighted average of the rows you entered: each mark is multiplied by its weight, then the total is divided by the sum of the weights."
+  }
+}

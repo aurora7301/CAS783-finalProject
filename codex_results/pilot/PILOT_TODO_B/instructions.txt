@@ -1,0 +1,32 @@
+**Assumptions:** Tasks are kept only while the page is open; refreshing or closing the browser clears the list. New tasks appear at the bottom, and completed tasks stay visible until deleted.
+
+Save the code below as `index.html`, then open it in a browser. It works offline and does not use external libraries.
+
+
+
+
+### Save and open it
+
+1. Open a plain-text editor, such as Notepad.
+2. Copy all the code above and paste it into the editor.
+3. Choose **File → Save As**. Name the file `index.html`. If asked for a file type, choose **All Files** so it does not become `index.html.txt`.
+4. Find the saved file and double-click it. It should open in your browser.
+
+### Check the main functions
+
+- Type a task and select **Add task**. It should appear in the list.
+- Try adding a blank task or spaces only. A visible message asks you to enter a task, and the list stays unchanged.
+- Select the checkbox to mark a task complete. Select it again to undo that.
+- Select **Delete** to remove a task.
+
+### Change the main heading
+
+In the code, find this line:
+
+```html
+<h1>My To-Do List</h1>
+```
+
+Replace `My To-Do List` with your preferred heading, keeping the `<h1>` and `</h1>` tags. Save the file and reopen or refresh it in the browser.
+
+**Plain-language terms:** HTML gives the page its content and structure. CSS controls its appearance. JavaScript makes the buttons and task list work. A browser is a program such as Chrome, Edge, Firefox, or Safari.

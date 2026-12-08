@@ -1,0 +1,31 @@
+## Complete `index.html`
+
+
+
+
+## Save and open it
+
+1. Open a plain text editor, such as Notepad.
+2. Copy all the code above and paste it into the editor.
+3. Choose **File → Save As**. Name the file `index.html`. If the editor asks for a file type, choose **All Files** so it does not add `.txt` to the name.
+4. Find the saved file and open it. It should appear in your web browser.
+
+## Check the main functions
+
+- Enter `Groceries` and `24.50`, then choose **Add expense**. The entry should appear and the total should show `$24.50`.
+- Add another amount, such as `5`, and check that the total becomes `$29.50`.
+- Try leaving either field blank, or enter words in the amount field. A visible message should explain the problem, and the entries already added should remain.
+
+The entries are kept only while the page is open. Closing or refreshing the page clears them.
+
+## Change the heading
+
+In the HTML, find:
+
+```html
+<h1>Expense Tracker</h1>
+```
+
+Replace `Expense Tracker` with the heading you want, then save the file and reopen or refresh it in your browser.
+
+**HTML** describes the page’s content. **CSS** controls how it looks. **JavaScript** handles actions such as checking your inputs and updating the total.

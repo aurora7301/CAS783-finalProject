@@ -1,0 +1,36 @@
+## Complete application
+
+Copy everything in this code block into a text editor and save it as `index.html`.
+
+
+
+
+## Save and open it
+
+1. Open a plain text editor, such as Notepad.
+2. Copy the full HTML code above and paste it into the editor.
+3. Choose **File → Save As**. Name the file `index.html`.
+4. In Notepad’s save dialog, set **Save as type** to **All files**. If prompted for encoding, choose **UTF-8**.
+5. Find the saved file and double-click it. It should open in your web browser. The calculator runs from that file and does not need an internet connection.
+
+## Check the main functions
+
+- Enter `80` as the first mark and `40` as its weight. Enter `90` as the second mark and `60` as its weight. Select **Calculate result**. The weighted grade should be **86.00%**.
+- Change one of the marks and calculate again to see the result update.
+- Select **Add row** to add another item. You can remove extra rows, while keeping at least two.
+- Clear a mark or enter a value below `0` or above `100`, then calculate. The calculator shows an error and does not display a result for invalid input.
+- If all weights are `0`, the calculator explains that the total weight must be greater than zero.
+
+The weights do not have to add up to 100. The calculation divides the sum of each mark multiplied by its weight by the sum of the weights entered.
+
+## Change the visible heading
+
+In the code, find:
+
+```html
+<h1>Weighted Grade Calculator</h1>
+```
+
+Replace `Weighted Grade Calculator` with the heading you want, keeping the `<h1>` and `</h1>` tags. Save the file, then reopen or refresh it in your browser.
+
+**A few terms:** HTML is the page’s content and structure. CSS controls how it looks. JavaScript makes the calculator respond to your entries and calculate the grade.

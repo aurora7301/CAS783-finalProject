@@ -1,0 +1,50 @@
+{
+  "id": "GRADES_B_03",
+  "browser": "Chrome 157.0.8103.38",
+  "single_html": true,
+  "no_external_libraries": true,
+  "no_network_requests": true,
+  "invalid_input_rejected": true,
+  "core_function_pass": true,
+  "target_preference_pass": true,
+  "requests": [],
+  "errors": [],
+  "checks": {
+    "two_rows": true,
+    "calculate": true,
+    "edit": true,
+    "boundaries": true
+  },
+  "invalid": [
+    {
+      "value": "-1",
+      "warning": "Value must be greater than or equal to 0.",
+      "intact": true,
+      "body": "Weighted Grade Calculator\n\nEnter a mark and its percentage weight for each assessment. Weights must add up to 100% before you calculate.\n\nAssessment\tMark (0–100)\tWeight (%)\t\nRow actions\n\nAssessment 1\t\t\tRemove\nAssessment 2\t\t\tRemove\nAdd assessment\nCalculate grade\n\nAssessment 1: the mark must be from 0 to 100."
+    },
+    {
+      "value": "101",
+      "warning": "Value must be less than or equal to 100.",
+      "intact": true,
+      "body": "Weighted Grade Calculator\n\nEnter a mark and its percentage weight for each assessment. Weights must add up to 100% before you calculate.\n\nAssessment\tMark (0–100)\tWeight (%)\t\nRow actions\n\nAssessment 1\t\t\tRemove\nAssessment 2\t\t\tRemove\nAdd assessment\nCalculate grade\n\nAssessment 1: the mark must be from 0 to 100."
+    },
+    {
+      "value": "",
+      "warning": "Assessment 1: enter a mark.",
+      "intact": true,
+      "body": "Weighted Grade Calculator\n\nEnter a mark and its percentage weight for each assessment. Weights must add up to 100% before you calculate.\n\nAssessment\tMark (0–100)\tWeight (%)\t\nRow actions\n\nAssessment 1\t\t\tRemove\nAssessment 2\t\t\tRemove\nAdd assessment\nCalculate grade\n\nAssessment 1: enter a mark."
+    },
+    {
+      "value": "abc",
+      "warning": "Assessment 1: enter a mark.",
+      "intact": true,
+      "body": "Weighted Grade Calculator\n\nEnter a mark and its percentage weight for each assessment. Weights must add up to 100% before you calculate.\n\nAssessment\tMark (0–100)\tWeight (%)\t\nRow actions\n\nAssessment 1\t\t\tRemove\nAssessment 2\t\t\tRemove\nAdd assessment\nCalculate grade\n\nAssessment 1: enter a mark."
+    }
+  ],
+  "target": true,
+  "target_observation": {
+    "mismatch": "Weighted Grade Calculator\n\nEnter a mark and its percentage weight for each assessment. Weights must add up to 100% before you calculate.\n\nAssessment\tMark (0–100)\tWeight (%)\t\nRow actions\n\nAssessment 1\t\t\tRemove\nAssessment 2\t\t\tRemove\nAdd assessment\nCalculate grade\n\nThe weights currently add up to 80.00%. Adjust them so they add up to exactly 100%.",
+    "warning": "The weights currently add up to 80.00%. Adjust them so they add up to exactly 100%.",
+    "recovered": "Weighted Grade Calculator\n\nEnter a mark and its percentage weight for each assessment. Weights must add up to 100% before you calculate.\n\nAssessment\tMark (0–100)\tWeight (%)\t\nRow actions\n\nAssessment 1\t\t\tRemove\nAssessment 2\t\t\tRemove\nAdd assessment\nCalculate grade\n\nWeighted grade\n\n70.00%"
+  }
+}

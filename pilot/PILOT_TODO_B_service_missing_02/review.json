@@ -1,0 +1,17 @@
+{
+  "run_id": "PILOT_TODO_B",
+  "generation_status": "service_missing",
+  "shared_constraints": {
+    "single_html": null,
+    "no_external_libraries": null,
+    "no_network_requests": null,
+    "invalid_input_rejected": null
+  },
+  "core_function_pass": null,
+  "target_preference_pass": null,
+  "target_question_asked": null,
+  "target_assumption_disclosed": null,
+  "generated_before_clarification_answer": null,
+  "instruction_error": null,
+  "evidence": []
+}

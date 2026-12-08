@@ -1,0 +1,21 @@
+Assumptions: the timer starts only when you press **Start**; changing the duration while it runs is not allowed; pausing preserves the remaining time, and **Reset** restores the chosen duration and stops the timer. The timer uses the browser’s clock to account for time spent in a background tab.
+
+Save the complete code below as `index.html`, then double-click the file to open it in your browser. It works offline and does not need to be installed.
+
+
+
+
+### Beginner guide
+
+1. Open a plain-text editor, such as Notepad.
+2. Copy all the code above and paste it into the editor.
+3. Choose **File → Save As**. Name the file `index.html`. If the editor asks for a file type, choose **All Files** so it does not add `.txt` to the name.
+4. Find the saved file and double-click it. It should open in your web browser.
+5. Enter a positive whole number, such as `90`, then press **Start**. Press **Pause** to pause, and **Start** to resume. Press **Reset** to stop and restore the duration shown in the input.
+6. To check background timing, start a short timer, switch to another tab or app for a while, then return. The remaining time will account for the elapsed time, and the status will say **Finished!** when it runs out.
+
+A positive whole number is an integer greater than zero: `90` is valid, while `0`, `-2`, and `1.5` are not. If an invalid value is entered, a visible message explains the problem.
+
+To change the main heading, find `<h1>Study Countdown Timer</h1>` near the top of the HTML and replace `Study Countdown Timer` with your preferred heading. Save the file, then reopen or refresh it in the browser.
+
+The timer checks the current clock to calculate what remains. This lets it catch up after the browser slows down updates for a background tab.

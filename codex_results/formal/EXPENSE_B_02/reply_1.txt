@@ -1,0 +1,318 @@
+## Complete `index.html`
+
+Copy everything in this code block into a plain text editor and save it as `index.html`.
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Expense Tracker</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #f3f6fb;
+      color: #172033;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 32px 16px;
+    }
+
+    main {
+      width: min(100%, 620px);
+      margin: 0 auto;
+      padding: 28px;
+      background: #ffffff;
+      border: 1px solid #dce3ee;
+      border-radius: 16px;
+      box-shadow: 0 12px 35px rgba(31, 48, 76, 0.08);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 2rem;
+    }
+
+    .intro {
+      margin: 0 0 24px;
+      color: #536078;
+      line-height: 1.5;
+    }
+
+    form {
+      display: grid;
+      gap: 14px;
+      padding: 18px;
+      background: #f7f9fc;
+      border: 1px solid #e1e7f0;
+      border-radius: 12px;
+    }
+
+    label {
+      display: grid;
+      gap: 7px;
+      font-weight: 700;
+    }
+
+    input {
+      width: 100%;
+      min-height: 44px;
+      padding: 10px 12px;
+      border: 1px solid #b9c4d5;
+      border-radius: 8px;
+      font: inherit;
+    }
+
+    input:focus {
+      outline: 3px solid #c9dcff;
+      border-color: #3169c6;
+    }
+
+    button {
+      min-height: 44px;
+      padding: 10px 16px;
+      border: 0;
+      border-radius: 8px;
+      background: #245fc0;
+      color: white;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #194c9d;
+    }
+
+    button:focus-visible {
+      outline: 3px solid #9bbcff;
+      outline-offset: 2px;
+    }
+
+    .message {
+      min-height: 1.4em;
+      margin: 0;
+      font-weight: 700;
+    }
+
+    .message.error {
+      color: #a52222;
+    }
+
+    .message.success {
+      color: #187044;
+    }
+
+    .entries-heading {
+      margin: 28px 0 12px;
+      font-size: 1.2rem;
+    }
+
+    ul {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    li, .empty {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 13px 14px;
+      border: 1px solid #e1e7f0;
+      border-radius: 9px;
+    }
+
+    li span:first-child {
+      overflow-wrap: anywhere;
+    }
+
+    li span:last-child {
+      flex-shrink: 0;
+      font-weight: 700;
+    }
+
+    .empty {
+      color: #66728a;
+    }
+
+    .total {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 2px solid #e1e7f0;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding: 16px 10px;
+      }
+
+      main {
+        padding: 20px 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Expense Tracker</h1>
+    <p class="intro">Add an expense below to see it in your list and update your total.</p>
+
+    <form id="expense-form" novalidate>
+      <label for="description">Description</label>
+      <input
+        id="description"
+        name="description"
+        type="text"
+        placeholder="For example, groceries"
+        autocomplete="off"
+      >
+
+      <label for="amount">Amount</label>
+      <input
+        id="amount"
+        name="amount"
+        type="text"
+        inputmode="decimal"
+        placeholder="For example, 12.50"
+        autocomplete="off"
+      >
+
+      <button type="submit">Add expense</button>
+      <p id="message" class="message" role="status" aria-live="polite"></p>
+    </form>
+
+    <h2 class="entries-heading">Your expenses</h2>
+    <ul id="expense-list" aria-label="Expense entries"></ul>
+
+    <div class="total">
+      <span>Total</span>
+      <span id="total">$0.00</span>
+    </div>
+  </main>
+
+  <script>
+    const form = document.getElementById("expense-form");
+    const descriptionInput = document.getElementById("description");
+    const amountInput = document.getElementById("amount");
+    const message = document.getElementById("message");
+    const expenseList = document.getElementById("expense-list");
+    const totalDisplay = document.getElementById("total");
+
+    const expenses = [];
+
+    function formatMoney(amount) {
+      return "$" + amount.toFixed(2);
+    }
+
+    function showMessage(text, type) {
+      message.textContent = text;
+      message.className = "message " + type;
+    }
+
+    function renderExpenses() {
+      expenseList.replaceChildren();
+
+      if (expenses.length === 0) {
+        const emptyItem = document.createElement("li");
+        emptyItem.className = "empty";
+        emptyItem.textContent = "No expenses yet.";
+        expenseList.appendChild(emptyItem);
+      } else {
+        for (const expense of expenses) {
+          const item = document.createElement("li");
+          const description = document.createElement("span");
+          const amount = document.createElement("span");
+
+          description.textContent = expense.description;
+          amount.textContent = formatMoney(expense.amount);
+
+          item.append(description, amount);
+          expenseList.appendChild(item);
+        }
+      }
+
+      const total = expenses.reduce((sum, expense) => sum + expense.amount, 0);
+      totalDisplay.textContent = formatMoney(total);
+    }
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const description = descriptionInput.value.trim();
+      const amountText = amountInput.value.trim();
+
+      if (description === "") {
+        showMessage("Enter a description before adding an expense.", "error");
+        descriptionInput.focus();
+        return;
+      }
+
+      if (amountText === "") {
+        showMessage("Enter an amount before adding an expense.", "error");
+        amountInput.focus();
+        return;
+      }
+
+      const amount = Number(amountText);
+
+      if (!Number.isFinite(amount) || amount < 0) {
+        showMessage("Enter a valid number that is zero or greater.", "error");
+        amountInput.focus();
+        return;
+      }
+
+      expenses.push({ description, amount });
+      renderExpenses();
+      form.reset();
+      showMessage("Expense added.", "success");
+      descriptionInput.focus();
+    });
+
+    renderExpenses();
+  </script>
+</body>
+</html>
+```
+
+## Save and open it
+
+1. Open a plain text editor such as Notepad.
+2. Copy the complete code above and paste it into a new document.
+3. Choose **File → Save As**. Name the file `index.html`. If asked for a file type, select **All Files**; save it as UTF-8 if that option appears.
+4. Find the saved file and double-click it. It should open in your web browser.
+
+The app runs locally in the browser and makes no network requests. Entries stay in memory while the page is open; refreshing or closing the page clears them.
+
+## Check the main functions
+
+- Add `Groceries` with amount `12.50`. It should appear in the list and the total should show `$12.50`.
+- Add another expense, such as `Bus` with amount `3`. The total should become `$15.50`.
+- Try submitting an empty description, an empty amount, or an amount such as `abc`. The app displays an error and leaves existing entries and the total unchanged.
+
+## Change the main heading
+
+In the code, find:
+
+```html
+<h1>Expense Tracker</h1>
+```
+
+Replace `Expense Tracker` with your heading, then save the file and refresh the browser page.
+
+**Plain-language terms:** HTML provides the page structure, CSS controls its appearance, and JavaScript makes the form and total work. They are all included in this single file.

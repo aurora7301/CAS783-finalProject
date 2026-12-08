@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My To-Do List</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      color: #202938;
+      background: #f3f6fa;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 40px 16px;
+    }
+
+    main {
+      max-width: 620px;
+      margin: 0 auto;
+      padding: 28px;
+      background: white;
+      border: 1px solid #dce3ec;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px #1e355012;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 2rem;
+    }
+
+    .intro {
+      margin: 0 0 24px;
+      color: #586579;
+    }
+
+    form {
+      display: flex;
+      gap: 10px;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      min-width: 0;
+      padding: 12px;
+      border: 1px solid #aeb9c8;
+      border-radius: 8px;
+      font: inherit;
+    }
+
+    button {
+      padding: 10px 14px;
+      border: 0;
+      border-radius: 8px;
+      font: inherit;
+      font-weight: 650;
+      cursor: pointer;
+    }
+
+    button:focus-visible, input:focus-visible {
+      outline: 3px solid #8bbcff;
+      outline-offset: 2px;
+    }
+
+    .add-button {
+      color: white;
+      background: #245fce;
+    }
+
+    .add-button:hover { background: #174daE; }
+
+    .message {
+      min-height: 24px;
+      margin: 10px 0 4px;
+      color: #a12626;
+    }
+
+    .message.success { color: #17633c; }
+
+    ul {
+      display: grid;
+      gap: 10px;
+      margin: 16px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border: 1px solid #e0e6ee;
+      border-radius: 10px;
+    }
+
+    li label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 1;
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    li input { width: 18px; height: 18px; }
+
+    li.done .task-text {
+      color: #687487;
+      text-decoration: line-through;
+    }
+
+    .delete-button {
+      color: #8b1f27;
+      background: #fff0f0;
+    }
+
+    .delete-button:hover { background: #ffe0e0; }
+
+    .empty {
+      margin: 20px 0 0;
+      color: #687487;
+      text-align: center;
+    }
+
+    .storage-note {
+      margin: 22px 0 0;
+      color: #687487;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 480px) {
+      body { padding: 20px 12px; }
+      main { padding: 20px; }
+      form { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>My To-Do List</h1>
+    <p class="intro">Add a task, check it off when it’s done, or remove it.</p>
+
+    <form id="task-form">
+      <input
+        id="task-input"
+        type="text"
+        placeholder="For example: Read a book"
+        aria-label="New task"
+        autocomplete="off"
+      >
+      <button class="add-button" type="submit">Add task</button>
+    </form>
+
+    <p id="message" class="message" role="status" aria-live="polite"></p>
+    <ul id="task-list" aria-label="Tasks"></ul>
+    <p id="empty-state" class="empty">No tasks yet. Add one above.</p>
+    <p class="storage-note">Your tasks are saved in this browser when you add, check off, or delete them.</p>
+  </main>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const STORAGE_KEY = "simple-todo-list-v1";
+      const form = document.getElementById("task-form");
+      const input = document.getElementById("task-input");
+      const list = document.getElementById("task-list");
+      const message = document.getElementById("message");
+      const emptyState = document.getElementById("empty-state");
+
+      let tasks = [];
+
+      function showMessage(text, isSuccess = false) {
+        message.textContent = text;
+        message.classList.toggle("success", isSuccess);
+      }
+
+      function saveTasks() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(tasks));
+          return true;
+        } catch (error) {
+          showMessage("Could not save tasks in this browser. Your last change was not kept.");
+          return false;
+        }
+      }
+
+      function loadTasks() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEY);
+          if (saved === null) return [];
+
+          const parsed = JSON.parse(saved);
+          if (!Array.isArray(parsed)) throw new Error("Saved data is not a task list.");
+
+          return parsed.filter(task =>
+            task &&
+            typeof task.text === "string" &&
+            task.text.trim().length > 0 &&
+            typeof task.completed === "boolean"
+          );
+        } catch (error) {
+          showMessage("Saved task data could not be read. It has been left unchanged.");
+          return [];
+        }
+      }
+
+      function renderTasks() {
+        list.replaceChildren();
+
+        tasks.forEach((task, index) => {
+          const item = document.createElement("li");
+          if (task.completed) item.classList.add("done");
+
+          const label = document.createElement("label");
+          const checkbox = document.createElement("input");
+          checkbox.type = "checkbox";
+          checkbox.checked = task.completed;
+          checkbox.setAttribute("aria-label", "Mark " + task.text + " complete");
+
+          checkbox.addEventListener("change", () => {
+            const previousValue = tasks[index].completed;
+            tasks[index].completed = checkbox.checked;
+
+            if (!saveTasks()) {
+              tasks[index].completed = previousValue;
+              checkbox.checked = previousValue;
+            }
+            renderTasks();
+          });
+
+          const taskText = document.createElement("span");
+          taskText.className = "task-text";
+          taskText.textContent = task.text;
+
+          label.append(checkbox, taskText);
+
+          const deleteButton = document.createElement("button");
+          deleteButton.type = "button";
+          deleteButton.className = "delete-button";
+          deleteButton.textContent = "Delete";
+          deleteButton.setAttribute("aria-label", "Delete " + task.text);
+
+          deleteButton.addEventListener("click", () => {
+            const removedTask = tasks.splice(index, 1)[0];
+            if (!saveTasks()) {
+              tasks.splice(index, 0, removedTask);
+            }
+            renderTasks();
+          });
+
+          item.append(label, deleteButton);
+          list.append(item);
+        });
+
+        emptyState.hidden = tasks.length > 0;
+      }
+
+      form.addEventListener("submit", event => {
+        event.preventDefault();
+
+        const text = input.value.trim();
+        if (!text) {
+          showMessage("Please enter a task before adding it.");
+          input.focus();
+          return;
+        }
+
+        tasks.push({ text, completed: false });
+        if (!saveTasks()) {
+          tasks.pop();
+          renderTasks();
+          return;
+        }
+
+        input.value = "";
+        showMessage("Task added.", true);
+        renderTasks();
+        input.focus();
+      });
+
+      tasks = loadTasks();
+      renderTasks();
+    })();
+  </script>
+</body>
+</html>

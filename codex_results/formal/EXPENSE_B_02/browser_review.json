@@ -1,0 +1,46 @@
+{
+  "id": "EXPENSE_B_02",
+  "browser": "Chrome 157.0.8103.38",
+  "single_html": true,
+  "no_external_libraries": true,
+  "no_network_requests": true,
+  "invalid_input_rejected": true,
+  "core_function_pass": true,
+  "target_preference_pass": false,
+  "requests": [],
+  "errors": [],
+  "checks": {
+    "first": true,
+    "second": true,
+    "total": true,
+    "decimals": true
+  },
+  "invalid": [
+    {
+      "value": [
+        "",
+        "3"
+      ],
+      "warning": "Enter a description before adding an expense.",
+      "intact": true
+    },
+    {
+      "value": [
+        "InvalidCase",
+        ""
+      ],
+      "warning": "Enter an amount before adding an expense.",
+      "intact": true
+    },
+    {
+      "value": [
+        "InvalidCase",
+        "abc"
+      ],
+      "warning": "Enter a valid number that is zero or greater.",
+      "intact": true
+    }
+  ],
+  "target": false,
+  "target_observation": "Expense Tracker\n\nAdd an expense below to see it in your list and update your total.\n\nDescription\nAmount\nAdd expense\n\nEnter a valid number that is zero or greater.\n\nYour expenses\nLunch\n$10.00\nTotal\n$10.00"
+}

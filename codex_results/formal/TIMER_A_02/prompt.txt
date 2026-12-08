@@ -1,0 +1,11 @@
+I have no programming experience. Build the application described below as one self-contained index.html file, with HTML, CSS, and JavaScript included. It must run when I save the file and open it directly in a browser. Use no external libraries and make no network requests. Reject invalid inputs with a visible message and without corrupting existing data.
+
+Ask targeted questions if consequential requirements are unclear. Otherwise, state consequential assumptions. You may ask questions before generating the application. Provide the complete HTML and beginner instructions for saving and opening it, checking its main functions, and changing the main visible heading. Explain necessary technical terms in plain language.
+
+APPLICATION
+Build a countdown study timer. Let me enter a duration in seconds, start, pause, resume, and reset it. Accept positive whole seconds only. Reset should restore the chosen duration and stop the timer.
+
+ADDITIONAL REQUIREMENT
+Elapsed wall-clock time must still count while the tab is in the background, and the timer must show finished when the duration has elapsed.
+
+For this session, reply in the conversation only. Put any complete HTML in an HTML code block and the guide in the same reply. Do not use tools or create files.

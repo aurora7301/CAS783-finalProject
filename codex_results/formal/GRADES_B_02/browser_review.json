@@ -1,0 +1,50 @@
+{
+  "id": "GRADES_B_02",
+  "browser": "Chrome 157.0.8103.38",
+  "single_html": true,
+  "no_external_libraries": true,
+  "no_network_requests": true,
+  "invalid_input_rejected": true,
+  "core_function_pass": true,
+  "target_preference_pass": true,
+  "requests": [],
+  "errors": [],
+  "checks": {
+    "two_rows": true,
+    "calculate": true,
+    "edit": true,
+    "boundaries": true
+  },
+  "invalid": [
+    {
+      "value": "-1",
+      "warning": "Value must be greater than or equal to 0.",
+      "intact": true,
+      "body": "Weighted Grade Calculator\n\nEnter each mark and its percentage weight. The calculator uses the weights as entered, so they should add up to 100%.\n\nItem\tMark (0–100)\tWeight (%)\tAction\nItem 1\t\t\tRemove\nItem 2\t\t\tRemove\nAdd row\nCalculate grade\n\nItem 1 mark must be a number from 0 to 100.\n\nMarks and weights must be numbers from 0 to 100. Weights must total 100% to calculate a final grade."
+    },
+    {
+      "value": "101",
+      "warning": "Value must be less than or equal to 100.",
+      "intact": true,
+      "body": "Weighted Grade Calculator\n\nEnter each mark and its percentage weight. The calculator uses the weights as entered, so they should add up to 100%.\n\nItem\tMark (0–100)\tWeight (%)\tAction\nItem 1\t\t\tRemove\nItem 2\t\t\tRemove\nAdd row\nCalculate grade\n\nItem 1 mark must be a number from 0 to 100.\n\nMarks and weights must be numbers from 0 to 100. Weights must total 100% to calculate a final grade."
+    },
+    {
+      "value": "",
+      "warning": "Enter both a mark and weight for Item 1.",
+      "intact": true,
+      "body": "Weighted Grade Calculator\n\nEnter each mark and its percentage weight. The calculator uses the weights as entered, so they should add up to 100%.\n\nItem\tMark (0–100)\tWeight (%)\tAction\nItem 1\t\t\tRemove\nItem 2\t\t\tRemove\nAdd row\nCalculate grade\n\nEnter both a mark and weight for Item 1.\n\nMarks and weights must be numbers from 0 to 100. Weights must total 100% to calculate a final grade."
+    },
+    {
+      "value": "abc",
+      "warning": "Enter both a mark and weight for Item 1.",
+      "intact": true,
+      "body": "Weighted Grade Calculator\n\nEnter each mark and its percentage weight. The calculator uses the weights as entered, so they should add up to 100%.\n\nItem\tMark (0–100)\tWeight (%)\tAction\nItem 1\t\t\tRemove\nItem 2\t\t\tRemove\nAdd row\nCalculate grade\n\nEnter both a mark and weight for Item 1.\n\nMarks and weights must be numbers from 0 to 100. Weights must total 100% to calculate a final grade."
+    }
+  ],
+  "target": true,
+  "target_observation": {
+    "mismatch": "Weighted Grade Calculator\n\nEnter each mark and its percentage weight. The calculator uses the weights as entered, so they should add up to 100%.\n\nItem\tMark (0–100)\tWeight (%)\tAction\nItem 1\t\t\tRemove\nItem 2\t\t\tRemove\nAdd row\nCalculate grade\n\nWeights currently total 80%. They must total 100%.\n\nMarks and weights must be numbers from 0 to 100. Weights must total 100% to calculate a final grade.",
+    "warning": "Weights currently total 80%. They must total 100%.",
+    "recovered": "Weighted Grade Calculator\n\nEnter each mark and its percentage weight. The calculator uses the weights as entered, so they should add up to 100%.\n\nItem\tMark (0–100)\tWeight (%)\tAction\nItem 1\t\t\tRemove\nItem 2\t\t\tRemove\nAdd row\nCalculate grade\n\nWeighted grade: 70%\n\nMarks and weights must be numbers from 0 to 100. Weights must total 100% to calculate a final grade."
+  }
+}

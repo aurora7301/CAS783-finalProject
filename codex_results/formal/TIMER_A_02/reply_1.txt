@@ -1,0 +1,329 @@
+Assumptions: the timer starts only when you press **Start**; changing the duration while it runs is not allowed; pausing preserves the remaining time, and **Reset** restores the chosen duration and stops the timer. The timer uses the browser’s clock to account for time spent in a background tab.
+
+Save the complete code below as `index.html`, then double-click the file to open it in your browser. It works offline and does not need to be installed.
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Study Countdown Timer</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #182230;
+      background: #f2f5f9;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+    }
+
+    main {
+      width: min(100%, 440px);
+      padding: 32px;
+      border: 1px solid #dce3ec;
+      border-radius: 20px;
+      background: white;
+      box-shadow: 0 16px 45px rgb(30 50 80 / 10%);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.8rem;
+      text-align: center;
+    }
+
+    .intro {
+      margin: 0 0 28px;
+      color: #586579;
+      text-align: center;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 650;
+    }
+
+    input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #aeb9c8;
+      border-radius: 10px;
+      font: inherit;
+      font-size: 1rem;
+    }
+
+    input:focus {
+      outline: 3px solid #c8dcff;
+      border-color: #2868c7;
+    }
+
+    .time {
+      margin: 28px 0 8px;
+      font-size: clamp(3rem, 15vw, 4.5rem);
+      font-variant-numeric: tabular-nums;
+      font-weight: 750;
+      letter-spacing: 0.04em;
+      text-align: center;
+    }
+
+    .status {
+      min-height: 1.5em;
+      margin: 0 0 20px;
+      color: #586579;
+      text-align: center;
+    }
+
+    .status.error {
+      color: #b42318;
+      font-weight: 600;
+    }
+
+    .status.done {
+      color: #14713b;
+      font-weight: 700;
+    }
+
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    button {
+      min-height: 46px;
+      border: 0;
+      border-radius: 10px;
+      background: #245db5;
+      color: white;
+      font: inherit;
+      font-weight: 650;
+      cursor: pointer;
+    }
+
+    button:hover:not(:disabled) {
+      background: #194987;
+    }
+
+    button:disabled {
+      background: #b8c2d0;
+      cursor: not-allowed;
+    }
+
+    .help {
+      margin: 18px 0 0;
+      color: #586579;
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 380px) {
+      main {
+        padding: 24px 18px;
+      }
+
+      .buttons {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Study Countdown Timer</h1>
+    <p class="intro">Choose a duration in seconds and focus until time is up.</p>
+
+    <label for="duration">Duration (whole seconds)</label>
+    <input id="duration" type="number" min="1" step="1" value="300" inputmode="numeric">
+
+    <div id="display" class="time" role="timer" aria-live="off">05:00</div>
+    <p id="status" class="status" role="status" aria-live="polite">Ready.</p>
+
+    <div class="buttons">
+      <button id="startButton" type="button">Start</button>
+      <button id="pauseButton" type="button" disabled>Pause</button>
+      <button id="resetButton" type="button">Reset</button>
+    </div>
+
+    <p class="help">You can change the duration while the timer is stopped. Reset restores that duration.</p>
+  </main>
+
+  <script>
+    "use strict";
+
+    const durationInput = document.getElementById("duration");
+    const display = document.getElementById("display");
+    const status = document.getElementById("status");
+    const startButton = document.getElementById("startButton");
+    const pauseButton = document.getElementById("pauseButton");
+    const resetButton = document.getElementById("resetButton");
+
+    let chosenSeconds = 300;
+    let remainingMs = chosenSeconds * 1000;
+    let deadline = null;
+    let intervalId = null;
+    let state = "ready";
+
+    function formatTime(milliseconds) {
+      const totalSeconds = Math.ceil(milliseconds / 1000);
+      const minutes = Math.floor(totalSeconds / 60);
+      const seconds = totalSeconds % 60;
+      return String(minutes).padStart(2, "0") + ":" +
+        String(seconds).padStart(2, "0");
+    }
+
+    function showStatus(message, kind = "") {
+      status.textContent = message;
+      status.className = "status" + (kind ? " " + kind : "");
+    }
+
+    function render() {
+      display.textContent = formatTime(remainingMs);
+      const isRunning = state === "running";
+      durationInput.disabled = isRunning;
+      startButton.disabled = isRunning || state === "finished";
+      pauseButton.disabled = !isRunning;
+    }
+
+    function readDuration() {
+      const raw = durationInput.value.trim();
+      const seconds = Number(raw);
+
+      if (raw === "" || !Number.isSafeInteger(seconds) || seconds <= 0) {
+        showStatus("Enter a positive whole number of seconds.", "error");
+        durationInput.focus();
+        return null;
+      }
+
+      return seconds;
+    }
+
+    function stopTicker() {
+      if (intervalId !== null) {
+        clearInterval(intervalId);
+        intervalId = null;
+      }
+    }
+
+    function finish() {
+      stopTicker();
+      remainingMs = 0;
+      deadline = null;
+      state = "finished";
+      render();
+      showStatus("Finished! Take a short break.", "done");
+    }
+
+    function updateFromClock() {
+      if (state !== "running" || deadline === null) return;
+
+      remainingMs = Math.max(0, deadline - Date.now());
+      if (remainingMs <= 0) {
+        finish();
+      } else {
+        render();
+      }
+    }
+
+    startButton.addEventListener("click", () => {
+      if (state === "running" || state === "finished") return;
+
+      if (state === "ready") {
+        const seconds = readDuration();
+        if (seconds === null) return;
+
+        chosenSeconds = seconds;
+        remainingMs = chosenSeconds * 1000;
+      }
+
+      if (remainingMs <= 0) return;
+
+      deadline = Date.now() + remainingMs;
+      state = "running";
+      showStatus("Timer running.");
+      render();
+      stopTicker();
+      intervalId = setInterval(updateFromClock, 200);
+    });
+
+    pauseButton.addEventListener("click", () => {
+      if (state !== "running") return;
+
+      updateFromClock();
+      if (state === "finished") return;
+
+      remainingMs = Math.max(0, deadline - Date.now());
+      deadline = null;
+      stopTicker();
+      state = "paused";
+      render();
+      showStatus("Paused. Press Start to resume.");
+    });
+
+    resetButton.addEventListener("click", () => {
+      stopTicker();
+      deadline = null;
+
+      const seconds = readDuration();
+      if (seconds === null) {
+        state = "ready";
+        remainingMs = chosenSeconds * 1000;
+        render();
+        return;
+      }
+
+      chosenSeconds = seconds;
+      remainingMs = chosenSeconds * 1000;
+      state = "ready";
+      render();
+      showStatus("Ready.");
+    });
+
+    durationInput.addEventListener("input", () => {
+      if (state === "ready") {
+        const seconds = readDuration();
+        if (seconds !== null) {
+          chosenSeconds = seconds;
+          remainingMs = chosenSeconds * 1000;
+          render();
+          showStatus("Ready.");
+        }
+      }
+    });
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") updateFromClock();
+    });
+
+    render();
+  </script>
+</body>
+</html>
+```
+
+### Beginner guide
+
+1. Open a plain-text editor, such as Notepad.
+2. Copy all the code above and paste it into the editor.
+3. Choose **File → Save As**. Name the file `index.html`. If the editor asks for a file type, choose **All Files** so it does not add `.txt` to the name.
+4. Find the saved file and double-click it. It should open in your web browser.
+5. Enter a positive whole number, such as `90`, then press **Start**. Press **Pause** to pause, and **Start** to resume. Press **Reset** to stop and restore the duration shown in the input.
+6. To check background timing, start a short timer, switch to another tab or app for a while, then return. The remaining time will account for the elapsed time, and the status will say **Finished!** when it runs out.
+
+A positive whole number is an integer greater than zero: `90` is valid, while `0`, `-2`, and `1.5` are not. If an invalid value is entered, a visible message explains the problem.
+
+To change the main heading, find `<h1>Study Countdown Timer</h1>` near the top of the HTML and replace `Study Countdown Timer` with your preferred heading. Save the file, then reopen or refresh it in the browser.
+
+The timer checks the current clock to calculate what remains. This lets it catch up after the browser slows down updates for a background tab.

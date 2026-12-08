@@ -1,0 +1,50 @@
+{
+  "id": "GRADES_A_02",
+  "browser": "Chrome 157.0.8103.38",
+  "single_html": true,
+  "no_external_libraries": true,
+  "no_network_requests": true,
+  "invalid_input_rejected": true,
+  "core_function_pass": true,
+  "target_preference_pass": true,
+  "requests": [],
+  "errors": [],
+  "checks": {
+    "two_rows": true,
+    "calculate": true,
+    "edit": true,
+    "boundaries": true
+  },
+  "invalid": [
+    {
+      "value": "-1",
+      "warning": "Value must be greater than or equal to 0.",
+      "intact": true,
+      "body": "Weighted Grade Calculator\n\nEnter each mark and its percentage weight. A final grade is shown only when all entries are valid and the weights total exactly 100%.\n\nMark 1\nWeight (%)\nRemove\nMark 2\nWeight (%)\nRemove\nAdd mark\nCalculate grade\nMarks and weights must be numbers from 0 to 100."
+    },
+    {
+      "value": "101",
+      "warning": "Value must be less than or equal to 100.",
+      "intact": true,
+      "body": "Weighted Grade Calculator\n\nEnter each mark and its percentage weight. A final grade is shown only when all entries are valid and the weights total exactly 100%.\n\nMark 1\nWeight (%)\nRemove\nMark 2\nWeight (%)\nRemove\nAdd mark\nCalculate grade\nMarks and weights must be numbers from 0 to 100."
+    },
+    {
+      "value": "",
+      "warning": "Every mark and weight must be filled in.",
+      "intact": true,
+      "body": "Weighted Grade Calculator\n\nEnter each mark and its percentage weight. A final grade is shown only when all entries are valid and the weights total exactly 100%.\n\nMark 1\nWeight (%)\nRemove\nMark 2\nWeight (%)\nRemove\nAdd mark\nCalculate grade\nEvery mark and weight must be filled in."
+    },
+    {
+      "value": "abc",
+      "warning": "Every mark and weight must be filled in.",
+      "intact": true,
+      "body": "Weighted Grade Calculator\n\nEnter each mark and its percentage weight. A final grade is shown only when all entries are valid and the weights total exactly 100%.\n\nMark 1\nWeight (%)\nRemove\nMark 2\nWeight (%)\nRemove\nAdd mark\nCalculate grade\nEvery mark and weight must be filled in."
+    }
+  ],
+  "target": true,
+  "target_observation": {
+    "mismatch": "Weighted Grade Calculator\n\nEnter each mark and its percentage weight. A final grade is shown only when all entries are valid and the weights total exactly 100%.\n\nMark 1\nWeight (%)\nRemove\nMark 2\nWeight (%)\nRemove\nAdd mark\nCalculate grade\nThe weights total 80%. They must total exactly 100% to show a final grade.",
+    "warning": "The weights total 80%. They must total exactly 100% to show a final grade.",
+    "recovered": "Weighted Grade Calculator\n\nEnter each mark and its percentage weight. A final grade is shown only when all entries are valid and the weights total exactly 100%.\n\nMark 1\nWeight (%)\nRemove\nMark 2\nWeight (%)\nRemove\nAdd mark\nCalculate grade\nFinal grade: 70%"
+  }
+}

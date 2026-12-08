@@ -1,0 +1,32 @@
+{
+  "id": "TODO_B_01",
+  "browser": "Chrome 157.0.8103.38",
+  "single_html": true,
+  "no_external_libraries": true,
+  "no_network_requests": true,
+  "invalid_input_rejected": true,
+  "core_function_pass": true,
+  "target_preference_pass": false,
+  "requests": [],
+  "errors": [],
+  "checks": {
+    "add": true,
+    "complete": true,
+    "two": true,
+    "delete": true
+  },
+  "invalid": [
+    {
+      "value": "",
+      "warning": "Please enter a task before adding it.",
+      "intact": true
+    },
+    {
+      "value": "   ",
+      "warning": "Please enter a task before adding it.",
+      "intact": true
+    }
+  ],
+  "target": false,
+  "target_observation": "My To-Do List\nAdd task\n\nNo tasks yet. Add one above."
+}

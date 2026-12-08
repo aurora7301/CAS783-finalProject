@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weighted Grade Calculator</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #1e293b;
+      background: #f1f5f9;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 32px 16px;
+    }
+
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 28px;
+      background: white;
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    h1 { margin: 0 0 8px; color: #12304a; }
+    .intro { margin: 0 0 24px; color: #475569; line-height: 1.5; }
+
+    .table-wrap { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 450px;
+    }
+
+    th, td {
+      padding: 10px 8px;
+      border-bottom: 1px solid #e2e8f0;
+      text-align: left;
+    }
+
+    th { color: #334155; font-size: 0.92rem; }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      font: inherit;
+    }
+
+    input:focus {
+      outline: 3px solid #bfdbfe;
+      border-color: #2563eb;
+    }
+
+    button {
+      border: 0;
+      border-radius: 7px;
+      padding: 10px 14px;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button:focus-visible {
+      outline: 3px solid #93c5fd;
+      outline-offset: 2px;
+    }
+
+    .remove-button { background: #fee2e2; color: #991b1b; }
+    .remove-button:hover { background: #fecaca; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .secondary { background: #e2e8f0; color: #1e293b; }
+    .secondary:hover { background: #cbd5e1; }
+    .primary { background: #1769aa; color: white; }
+    .primary:hover { background: #125386; }
+
+    #message {
+      margin-top: 20px;
+      padding: 14px;
+      border-radius: 8px;
+      line-height: 1.5;
+    }
+
+    #message[hidden] { display: none; }
+    #message.error { background: #fee2e2; color: #991b1b; }
+    #message.warning { background: #fff7ed; color: #9a3412; }
+    #message.success { background: #dcfce7; color: #166534; }
+
+    .result { margin: 0; font-size: 1.2rem; font-weight: 700; }
+    .hint { margin: 8px 0 0; font-size: 0.92rem; }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 520px) {
+      body { padding: 16px 10px; }
+      main { padding: 20px 14px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Weighted Grade Calculator</h1>
+    <p class="intro">
+      Enter each mark and its percentage weight. Marks and weights must be from
+      0 to 100. Weights must total 100% before a final grade can be shown.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <caption class="sr-only">Marks and percentage weights</caption>
+        <thead>
+          <tr>
+            <th scope="col">Item</th>
+            <th scope="col">Mark (0–100)</th>
+            <th scope="col">Weight (%)</th>
+            <th scope="col"><span class="sr-only">Remove row</span></th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="secondary" id="add-row">Add row</button>
+      <button type="button" class="primary" id="calculate">Calculate grade</button>
+    </div>
+
+    <section id="message" role="status" aria-live="polite" hidden></section>
+  </main>
+
+  <script>
+    "use strict";
+
+    const rowsElement = document.getElementById("rows");
+    const messageElement = document.getElementById("message");
+    let nextRowNumber = 1;
+
+    function clearMessage() {
+      messageElement.hidden = true;
+      messageElement.className = "";
+      messageElement.textContent = "";
+    }
+
+    function showMessage(type, text) {
+      messageElement.hidden = false;
+      messageElement.className = type;
+      messageElement.textContent = text;
+    }
+
+    function addRow(mark = "", weight = "") {
+      const rowNumber = nextRowNumber++;
+      const row = document.createElement("tr");
+
+      row.innerHTML = `
+        <th scope="row">Item ${rowNumber}</th>
+        <td>
+          <label class="sr-only" for="mark-${rowNumber}">Item ${rowNumber} mark</label>
+          <input id="mark-${rowNumber}" type="number" min="0" max="100"
+            step="any" inputmode="decimal" placeholder="e.g. 85" value="${mark}">
+        </td>
+        <td>
+          <label class="sr-only" for="weight-${rowNumber}">Item ${rowNumber} weight</label>
+          <input id="weight-${rowNumber}" type="number" min="0" max="100"
+            step="any" inputmode="decimal" placeholder="e.g. 40" value="${weight}">
+        </td>
+        <td>
+          <button type="button" class="remove-button" aria-label="Remove item ${rowNumber}">Remove</button>
+        </td>
+      `;
+
+      row.querySelector(".remove-button").addEventListener("click", () => {
+        row.remove();
+        clearMessage();
+      });
+
+      row.querySelectorAll("input").forEach(input => {
+        input.addEventListener("input", clearMessage);
+      });
+
+      rowsElement.appendChild(row);
+    }
+
+    function calculateGrade() {
+      clearMessage();
+
+      const rows = Array.from(rowsElement.querySelectorAll("tr"));
+      if (rows.length < 2) {
+        showMessage("error", "Add at least two rows before calculating.");
+        return;
+      }
+
+      let weightedTotal = 0;
+      let weightTotal = 0;
+
+      for (let i = 0; i < rows.length; i++) {
+        const inputs = rows[i].querySelectorAll("input");
+        const markText = inputs[0].value.trim();
+        const weightText = inputs[1].value.trim();
+
+        if (markText === "" || weightText === "") {
+          showMessage("error", `Enter both a mark and a weight for Item ${i + 1}.`);
+          return;
+        }
+
+        const mark = Number(markText);
+        const weight = Number(weightText);
+
+        if (!Number.isFinite(mark) || !Number.isFinite(weight)) {
+          showMessage("error", `Item ${i + 1}: enter valid numbers for the mark and weight.`);
+          return;
+        }
+
+        if (mark < 0 || mark > 100 || weight < 0 || weight > 100) {
+          showMessage("error", `Item ${i + 1}: marks and weights must each be from 0 to 100.`);
+          return;
+        }
+
+        weightedTotal += mark * weight;
+        weightTotal += weight;
+      }
+
+      if (Math.abs(weightTotal - 100) > 1e-9) {
+        showMessage(
+          "warning",
+          `The weights total ${Number(weightTotal.toFixed(6))}%, not 100%. Adjust the weights to see a final grade.`
+        );
+        return;
+      }
+
+      const grade = weightedTotal / 100;
+      showMessage("success", `Your weighted final grade is ${grade.toFixed(2)}%.`);
+    }
+
+    document.getElementById("add-row").addEventListener("click", () => {
+      addRow();
+      clearMessage();
+    });
+
+    document.getElementById("calculate").addEventListener("click", calculateGrade);
+
+    addRow();
+    addRow();
+  </script>
+</body>
+</html>

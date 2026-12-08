@@ -1,0 +1,24 @@
+Save the code below as `index.html`, then open that file in your browser. It keeps your tasks in this browser using local storage, so they remain after you reload the page. Tasks are stored only in the browser where you use the file.
+
+
+
+
+### Save and open it
+
+1. Open a plain-text editor such as Notepad.
+2. Copy all the code above and paste it into a new document.
+3. Choose **File → Save As**. Name the file `index.html`. If asked for a file type, choose **All files** so it does not become `index.html.txt`.
+4. Find the saved file and double-click it to open it in your browser.
+
+### Check the main functions
+
+- Try adding a task, then reload the page. The task should still appear.
+- Click its checkbox. It should become crossed out, and that state should remain after reloading.
+- Click **Delete** to remove a task.
+- Try adding a blank task or spaces only. A visible message should ask you to enter a task.
+
+### Change the heading
+
+In the code, find `<h1>My To-Do List</h1>`. Replace `My To-Do List` with your heading, keeping the `<h1>` and `</h1>` parts. Save the file and reload the browser tab.
+
+**Plain-language terms:** HTML describes the page’s content, CSS controls its appearance, and JavaScript makes the buttons work. “Local storage” is a small area of browser storage used to remember your tasks on that browser.

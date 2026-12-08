@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weighted Grade Calculator</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #1d2939;
+      background: #f3f6fb;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 32px 16px;
+    }
+
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 28px;
+      background: white;
+      border: 1px solid #dce3ed;
+      border-radius: 14px;
+      box-shadow: 0 8px 24px #26354a12;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.8rem;
+    }
+
+    .intro {
+      margin: 0 0 24px;
+      color: #526174;
+      line-height: 1.5;
+    }
+
+    .table-wrap { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 440px;
+    }
+
+    th, td {
+      padding: 10px 8px;
+      border-bottom: 1px solid #e7ecf2;
+      text-align: left;
+    }
+
+    th {
+      color: #526174;
+      font-size: 0.9rem;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #b9c4d2;
+      border-radius: 7px;
+      font: inherit;
+    }
+
+    input:focus {
+      outline: 3px solid #bfdbfe;
+      border-color: #2563eb;
+    }
+
+    .weight-cell { width: 170px; }
+    .action-cell { width: 90px; text-align: right; }
+
+    button {
+      padding: 10px 14px;
+      border: 0;
+      border-radius: 7px;
+      background: #2459c5;
+      color: white;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button:hover { background: #1948a8; }
+    button:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+
+    .remove-button {
+      padding: 8px 10px;
+      background: #f1f4f8;
+      color: #344054;
+      font-size: 0.9rem;
+    }
+
+    .remove-button:hover { background: #e3e8ef; }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .message {
+      min-height: 1.5em;
+      margin: 14px 0 0;
+      color: #b42318;
+      font-weight: 600;
+    }
+
+    .result {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 9px;
+      background: #edf5ff;
+      color: #173b75;
+    }
+
+    .result[hidden] { display: none; }
+    .result strong { font-size: 1.3rem; }
+
+    .note {
+      margin: 12px 0 0;
+      color: #526174;
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 520px) {
+      main { padding: 20px 16px; }
+      h1 { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Weighted Grade Calculator</h1>
+    <p class="intro">
+      Enter a mark and its percentage weight for each item. The calculator
+      scales your weighted marks by the weights you entered.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Item</th>
+            <th scope="col">Mark (0–100)</th>
+            <th scope="col">Weight (0–100%)</th>
+            <th scope="col">Action</th>
+          </tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+
+    <div class="controls">
+      <button type="button" id="add-button">Add row</button>
+      <button type="button" id="calculate-button">Calculate result</button>
+    </div>
+
+    <p class="message" id="message" role="alert" aria-live="polite"></p>
+
+    <section class="result" id="result" aria-live="polite" hidden>
+      <div>Your weighted grade</div>
+      <strong id="grade"></strong>
+      <div id="weight-summary"></div>
+    </section>
+
+    <p class="note">
+      Weights do not need to add to 100%. The result is the weighted average
+      of the rows you entered: each mark is multiplied by its weight, then
+      the total is divided by the sum of the weights.
+    </p>
+  </main>
+
+  <script>
+    "use strict";
+
+    const rowsElement = document.getElementById("rows");
+    const messageElement = document.getElementById("message");
+    const resultElement = document.getElementById("result");
+    const gradeElement = document.getElementById("grade");
+    const weightSummaryElement = document.getElementById("weight-summary");
+
+    function addRow(mark = "", weight = "") {
+      const row = document.createElement("tr");
+      const itemNumber = rowsElement.children.length + 1;
+
+      row.innerHTML = `
+        <td class="item-cell"></td>
+        <td>
+          <input class="mark-input" type="number" min="0" max="100"
+            step="any" inputmode="decimal" placeholder="e.g. 85"
+            aria-label="Mark for item ${itemNumber}">
+        </td>
+        <td class="weight-cell">
+          <input class="weight-input" type="number" min="0" max="100"
+            step="any" inputmode="decimal" placeholder="e.g. 25"
+            aria-label="Weight percentage for item ${itemNumber}">
+        </td>
+        <td class="action-cell">
+          <button class="remove-button" type="button"
+            aria-label="Remove item ${itemNumber}">Remove</button>
+        </td>
+      `;
+
+      row.querySelector(".mark-input").value = mark;
+      row.querySelector(".weight-input").value = weight;
+      row.querySelector(".remove-button").addEventListener("click", () => {
+        if (rowsElement.children.length <= 2) {
+          showMessage("Keep at least two rows. You can clear a row's values instead.");
+          return;
+        }
+        row.remove();
+        updateItemLabels();
+        clearResult();
+        showMessage("");
+      });
+
+      rowsElement.appendChild(row);
+      updateItemLabels();
+    }
+
+    function updateItemLabels() {
+      Array.from(rowsElement.children).forEach((row, index) => {
+        const number = index + 1;
+        row.querySelector(".item-cell").textContent = number;
+        row.querySelector(".mark-input").setAttribute("aria-label", `Mark for item ${number}`);
+        row.querySelector(".weight-input").setAttribute("aria-label", `Weight percentage for item ${number}`);
+        row.querySelector(".remove-button").setAttribute("aria-label", `Remove item ${number}`);
+      });
+    }
+
+    function showMessage(text) {
+      messageElement.textContent = text;
+    }
+
+    function clearResult() {
+      resultElement.hidden = true;
+    }
+
+    document.getElementById("add-button").addEventListener("click", () => {
+      addRow();
+      clearResult();
+      showMessage("");
+    });
+
+    document.getElementById("calculate-button").addEventListener("click", () => {
+      const rows = Array.from(rowsElement.children);
+      let weightedTotal = 0;
+      let totalWeight = 0;
+
+      for (let index = 0; index < rows.length; index++) {
+        const markInput = rows[index].querySelector(".mark-input");
+        const weightInput = rows[index].querySelector(".weight-input");
+        const markText = markInput.value.trim();
+        const weightText = weightInput.value.trim();
+        const rowNumber = index + 1;
+
+        if (markText === "" || weightText === "") {
+          clearResult();
+          showMessage(`Enter both a mark and a weight for item ${rowNumber}.`);
+          (markText === "" ? markInput : weightInput).focus();
+          return;
+        }
+
+        const mark = Number(markText);
+        const weight = Number(weightText);
+
+        if (!Number.isFinite(mark) || mark < 0 || mark > 100) {
+          clearResult();
+          showMessage(`Item ${rowNumber}: the mark must be a number from 0 to 100.`);
+          markInput.focus();
+          return;
+        }
+
+        if (!Number.isFinite(weight) || weight < 0 || weight > 100) {
+          clearResult();
+          showMessage(`Item ${rowNumber}: the weight must be a number from 0 to 100.`);
+          weightInput.focus();
+          return;
+        }
+
+        weightedTotal += mark * weight;
+        totalWeight += weight;
+      }
+
+      if (totalWeight === 0) {
+        clearResult();
+        showMessage("The total weight must be greater than 0.");
+        return;
+      }
+
+      const grade = weightedTotal / totalWeight;
+      gradeElement.textContent = `${grade.toFixed(2)}%`;
+      weightSummaryElement.textContent = `Based on ${totalWeight.toFixed(2)}% total weight.`;
+      resultElement.hidden = false;
+      showMessage("");
+    });
+
+    addRow();
+    addRow();
+  </script>
+</body>
+</html>

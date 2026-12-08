@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Expense Tracker</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #1f2937;
+      background: #f3f6fa;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 32px 16px;
+    }
+
+    main {
+      width: min(100%, 680px);
+      margin: 0 auto;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgb(15 23 42 / 7%);
+      padding: 24px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.7rem, 5vw, 2.2rem);
+    }
+
+    .intro {
+      margin: 0 0 24px;
+      color: #526174;
+    }
+
+    form {
+      display: grid;
+      grid-template-columns: 1fr 170px auto;
+      gap: 12px;
+      align-items: end;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 0.9rem;
+      font-weight: 650;
+    }
+
+    input, button {
+      min-height: 44px;
+      border-radius: 8px;
+      font: inherit;
+    }
+
+    input {
+      width: 100%;
+      border: 1px solid #bac5d3;
+      padding: 9px 11px;
+      background: #fff;
+      color: inherit;
+    }
+
+    input:focus {
+      outline: 3px solid rgb(37 99 235 / 20%);
+      border-color: #2563eb;
+    }
+
+    button {
+      border: 0;
+      padding: 9px 16px;
+      color: #fff;
+      background: #1d4ed8;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:hover { background: #1e40af; }
+
+    .message {
+      min-height: 24px;
+      margin: 12px 0 4px;
+      color: #b42318;
+      font-size: 0.92rem;
+    }
+
+    .total {
+      margin: 18px 0;
+      padding: 16px;
+      border-radius: 10px;
+      background: #eef4ff;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 1.1rem;
+      font-weight: 700;
+    }
+
+    .entries-heading {
+      margin: 24px 0 10px;
+      font-size: 1.15rem;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    li {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 13px 4px;
+      border-bottom: 1px solid #e7ebf0;
+      overflow-wrap: anywhere;
+    }
+
+    .amount { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .refund { color: #147a48; }
+    .empty { color: #697586; padding: 12px 4px; }
+
+    @media (max-width: 560px) {
+      form { grid-template-columns: 1fr; }
+      .card { padding: 19px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="card" aria-labelledby="page-heading">
+      <h1 id="page-heading">Expense Tracker</h1>
+      <p class="intro">Record expenses and refunds, and see your running total.</p>
+
+      <form id="expense-form" novalidate>
+        <div>
+          <label for="description">Description</label>
+          <input id="description" name="description" type="text"
+                 placeholder="e.g. Groceries" autocomplete="off">
+        </div>
+        <div>
+          <label for="amount">Amount</label>
+          <input id="amount" name="amount" type="number" step="any"
+                 placeholder="e.g. 24.50 or -5">
+        </div>
+        <button type="submit">Add entry</button>
+      </form>
+
+      <p id="message" class="message" role="alert" aria-live="polite"></p>
+
+      <div class="total" aria-live="polite">
+        <span>Total</span>
+        <span id="total">$0.00</span>
+      </div>
+
+      <h2 class="entries-heading">Entries</h2>
+      <ul id="entries"></ul>
+    </section>
+  </main>
+
+  <script>
+    "use strict";
+
+    const STORAGE_KEY = "simple-expense-tracker-entries";
+    const form = document.getElementById("expense-form");
+    const descriptionInput = document.getElementById("description");
+    const amountInput = document.getElementById("amount");
+    const message = document.getElementById("message");
+    const entriesList = document.getElementById("entries");
+    const totalDisplay = document.getElementById("total");
+
+    function loadEntries() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved === null) return [];
+        const parsed = JSON.parse(saved);
+        if (!Array.isArray(parsed)) return [];
+        return parsed.filter(item =>
+          item &&
+          typeof item.description === "string" &&
+          item.description.trim() !== "" &&
+          typeof item.amount === "number" &&
+          Number.isFinite(item.amount)
+        );
+      } catch {
+        return [];
+      }
+    }
+
+    let entries = loadEntries();
+
+    function formatMoney(amount) {
+      return new Intl.NumberFormat(undefined, {
+        style: "currency",
+        currency: "USD"
+      }).format(amount);
+    }
+
+    function render() {
+      entriesList.replaceChildren();
+
+      if (entries.length === 0) {
+        const empty = document.createElement("li");
+        empty.className = "empty";
+        empty.textContent = "No entries yet.";
+        entriesList.appendChild(empty);
+      } else {
+        for (const entry of entries) {
+          const row = document.createElement("li");
+          const description = document.createElement("span");
+          const amount = document.createElement("span");
+
+          description.textContent = entry.description;
+          amount.textContent = formatMoney(entry.amount);
+          amount.className = "amount" + (entry.amount < 0 ? " refund" : "");
+
+          row.append(description, amount);
+          entriesList.appendChild(row);
+        }
+      }
+
+      const total = entries.reduce((sum, entry) => sum + entry.amount, 0);
+      totalDisplay.textContent = formatMoney(total);
+    }
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      message.textContent = "";
+
+      const description = descriptionInput.value.trim();
+      const rawAmount = amountInput.value.trim();
+      const amount = Number(rawAmount);
+
+      if (!description) {
+        message.textContent = "Enter a description before adding an entry.";
+        descriptionInput.focus();
+        return;
+      }
+
+      if (!rawAmount) {
+        message.textContent = "Enter an amount before adding an entry.";
+        amountInput.focus();
+        return;
+      }
+
+      if (!Number.isFinite(amount)) {
+        message.textContent = "Enter a valid numeric amount.";
+        amountInput.focus();
+        return;
+      }
+
+      const newEntries = [...entries, { description, amount }];
+
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(newEntries));
+      } catch {
+        message.textContent = "Could not save this entry in your browser. Existing entries are unchanged.";
+        return;
+      }
+
+      entries = newEntries;
+      render();
+      form.reset();
+      descriptionInput.focus();
+    });
+
+    render();
+  </script>
+</body>
+</html>

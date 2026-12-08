@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My To-Do List</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Arial, sans-serif;
+      background: #f3f5f9;
+      color: #202633;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 40px 16px;
+    }
+
+    main {
+      max-width: 620px;
+      margin: 0 auto;
+      padding: 28px;
+      background: white;
+      border: 1px solid #dfe4ec;
+      border-radius: 14px;
+      box-shadow: 0 8px 28px #1c2b4410;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 2rem;
+    }
+
+    .intro {
+      margin: 0 0 24px;
+      color: #5d6675;
+      line-height: 1.5;
+    }
+
+    form {
+      display: flex;
+      gap: 10px;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      min-width: 0;
+      padding: 12px;
+      border: 1px solid #b9c2d0;
+      border-radius: 8px;
+      font: inherit;
+    }
+
+    button {
+      padding: 11px 15px;
+      border: 0;
+      border-radius: 8px;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    button:focus-visible,
+    input:focus-visible {
+      outline: 3px solid #8bb7ff;
+      outline-offset: 2px;
+    }
+
+    .add-button {
+      background: #245bc5;
+      color: white;
+    }
+
+    .add-button:hover {
+      background: #19499f;
+    }
+
+    .message {
+      min-height: 24px;
+      margin: 10px 0 4px;
+      color: #a32929;
+      font-size: 0.95rem;
+    }
+
+    .message.success {
+      color: #247243;
+    }
+
+    .list-heading {
+      margin: 18px 0 10px;
+      font-size: 1.1rem;
+    }
+
+    #task-list {
+      display: grid;
+      gap: 10px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .task {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border: 1px solid #e0e5ed;
+      border-radius: 8px;
+    }
+
+    .task input {
+      width: 18px;
+      height: 18px;
+      margin: 0;
+      accent-color: #245bc5;
+    }
+
+    .task-text {
+      flex: 1;
+      overflow-wrap: anywhere;
+    }
+
+    .task.completed .task-text {
+      color: #6f7886;
+      text-decoration: line-through;
+    }
+
+    .delete-button {
+      flex-shrink: 0;
+      background: #fff0f0;
+      color: #a32929;
+    }
+
+    .delete-button:hover {
+      background: #ffdddd;
+    }
+
+    .empty-state {
+      margin: 0;
+      padding: 14px;
+      color: #687282;
+      background: #f7f8fa;
+      border-radius: 8px;
+    }
+
+    @media (max-width: 480px) {
+      body {
+        padding-top: 20px;
+      }
+
+      main {
+        padding: 20px;
+      }
+
+      form {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>My To-Do List</h1>
+    <p class="intro">Add a task, check it off when it’s done, or remove it from your list.</p>
+
+    <form id="task-form">
+      <label for="task-input" hidden>Task name</label>
+      <input
+        id="task-input"
+        type="text"
+        placeholder="What do you need to do?"
+        maxlength="200"
+        autocomplete="off"
+      >
+      <button class="add-button" type="submit">Add task</button>
+    </form>
+
+    <p id="message" class="message" role="status" aria-live="polite"></p>
+
+    <h2 class="list-heading">Your tasks</h2>
+    <ul id="task-list"></ul>
+    <p id="empty-state" class="empty-state">No tasks yet. Add one above to get started.</p>
+  </main>
+
+  <script>
+    const form = document.getElementById("task-form");
+    const input = document.getElementById("task-input");
+    const list = document.getElementById("task-list");
+    const message = document.getElementById("message");
+    const emptyState = document.getElementById("empty-state");
+
+    function updateEmptyState() {
+      emptyState.hidden = list.children.length > 0;
+    }
+
+    function showMessage(text, isSuccess) {
+      message.textContent = text;
+      message.classList.toggle("success", isSuccess);
+    }
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const taskName = input.value.trim();
+
+      if (taskName === "") {
+        showMessage("Please enter a task before adding it.", false);
+        input.focus();
+        return;
+      }
+
+      const item = document.createElement("li");
+      item.className = "task";
+
+      const checkbox = document.createElement("input");
+      checkbox.type = "checkbox";
+      checkbox.setAttribute("aria-label", "Mark task complete");
+
+      const taskText = document.createElement("span");
+      taskText.className = "task-text";
+      taskText.textContent = taskName;
+
+      const deleteButton = document.createElement("button");
+      deleteButton.type = "button";
+      deleteButton.className = "delete-button";
+      deleteButton.textContent = "Delete";
+      deleteButton.setAttribute("aria-label", "Delete task: " + taskName);
+
+      checkbox.addEventListener("change", function () {
+        item.classList.toggle("completed", checkbox.checked);
+        checkbox.setAttribute(
+          "aria-label",
+          checkbox.checked ? "Mark task incomplete" : "Mark task complete"
+        );
+      });
+
+      deleteButton.addEventListener("click", function () {
+        item.remove();
+        updateEmptyState();
+        showMessage("Task deleted.", true);
+      });
+
+      item.append(checkbox, taskText, deleteButton);
+      list.appendChild(item);
+
+      input.value = "";
+      showMessage("Task added.", true);
+      updateEmptyState();
+      input.focus();
+    });
+
+    updateEmptyState();
+  </script>
+</body>
+</html>

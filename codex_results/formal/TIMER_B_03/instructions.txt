@@ -1,0 +1,37 @@
+## Complete `index.html`
+
+Copy everything in this code block into a plain text editor and save it as `index.html`.
+
+
+
+
+## Beginner guide
+
+1. Open a plain text editor, such as Notepad.
+2. Copy the complete HTML above and paste it into the editor.
+3. Choose **Save As**. Name the file `index.html`. If the editor asks for a file type, choose **All files** so it does not add `.txt` to the name.
+4. Find the saved file and double-click it. It should open in your browser. The timer works offline.
+
+### Check the main functions
+
+- Enter `5` and click **Start**. The display should count down to zero.
+- Click **Pause**, then **Start** to resume.
+- Click **Reset** to restore the selected duration and stop the timer.
+- Try `0`, `-3`, `1.5`, or a blank duration and click **Start**. A visible message should explain that the input needs to be a positive whole number. The existing timer state is not replaced by an invalid value.
+
+### Change the main heading
+
+In the HTML, find this line:
+
+```html
+<h1>Study Countdown Timer</h1>
+```
+
+Replace `Study Countdown Timer` with the heading you want, keeping the opening `<h1>` and closing `</h1>` tags. Save the file, then reopen it or refresh the browser page.
+
+### A couple of terms
+
+- **HTML** describes the page’s content, such as the heading, input box, and buttons.
+- **CSS** controls how those parts look.
+- **JavaScript** makes the buttons and countdown work.
+- The display shows minutes and seconds. For example, `90` seconds appears as `01:30`.

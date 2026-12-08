@@ -1,0 +1,322 @@
+Save the code below as `index.html`, then open that file in a browser. It works offline and stores tasks in that browser on your device.
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My To-Do List</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #202433;
+      background: #f3f5fa;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: 40px 16px;
+      display: grid;
+      place-items: start center;
+    }
+
+    main {
+      width: min(100%, 620px);
+      padding: 32px;
+      background: white;
+      border: 1px solid #e1e5ee;
+      border-radius: 16px;
+      box-shadow: 0 12px 36px rgb(30 42 70 / 9%);
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(1.8rem, 6vw, 2.4rem);
+    }
+
+    .intro {
+      margin: 0 0 24px;
+      color: #5e6678;
+      line-height: 1.5;
+    }
+
+    form {
+      display: flex;
+      gap: 10px;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      min-width: 0;
+      padding: 12px 14px;
+      border: 1px solid #cbd1de;
+      border-radius: 8px;
+      font: inherit;
+    }
+
+    input[type="text"]:focus,
+    button:focus-visible {
+      outline: 3px solid #b7c9ff;
+      outline-offset: 2px;
+    }
+
+    button {
+      padding: 11px 16px;
+      border: 0;
+      border-radius: 8px;
+      background: #3159c9;
+      color: white;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:hover { background: #2446a8; }
+
+    .message {
+      min-height: 1.5em;
+      margin: 10px 0 4px;
+      color: #a12626;
+      font-size: 0.95rem;
+    }
+
+    .task-list {
+      display: grid;
+      gap: 10px;
+      margin: 12px 0 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .task {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border: 1px solid #e1e5ee;
+      border-radius: 9px;
+    }
+
+    .task input {
+      width: 18px;
+      height: 18px;
+      accent-color: #3159c9;
+      cursor: pointer;
+    }
+
+    .task-text {
+      flex: 1;
+      overflow-wrap: anywhere;
+      line-height: 1.4;
+    }
+
+    .task.done .task-text {
+      color: #747b8b;
+      text-decoration: line-through;
+    }
+
+    .delete-button {
+      padding: 8px 10px;
+      background: #f2f3f7;
+      color: #363d4d;
+      font-size: 0.9rem;
+    }
+
+    .delete-button:hover {
+      background: #ffe6e6;
+      color: #9d2020;
+    }
+
+    .empty {
+      margin: 18px 0 0;
+      color: #687084;
+      text-align: center;
+    }
+
+    @media (max-width: 440px) {
+      main { padding: 24px 18px; }
+      form { flex-direction: column; }
+      form button { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>My To-Do List</h1>
+    <p class="intro">Add a task, check it off when it’s done, or remove it when you no longer need it.</p>
+
+    <form id="task-form">
+      <label for="task-input" hidden>Task description</label>
+      <input
+        id="task-input"
+        type="text"
+        maxlength="200"
+        placeholder="What needs to be done?"
+        autocomplete="off"
+      >
+      <button type="submit">Add task</button>
+    </form>
+
+    <p id="message" class="message" role="status" aria-live="polite"></p>
+    <ul id="task-list" class="task-list"></ul>
+    <p id="empty-state" class="empty">No tasks yet. Add one above to get started.</p>
+  </main>
+
+  <script>
+    "use strict";
+
+    const STORAGE_KEY = "simple-todo-list-tasks";
+    const form = document.getElementById("task-form");
+    const input = document.getElementById("task-input");
+    const list = document.getElementById("task-list");
+    const message = document.getElementById("message");
+    const emptyState = document.getElementById("empty-state");
+
+    let tasks = loadTasks();
+
+    function loadTasks() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved === null) return [];
+
+        const parsed = JSON.parse(saved);
+        if (!Array.isArray(parsed)) return [];
+
+        return parsed.filter(task =>
+          task &&
+          typeof task.id === "string" &&
+          typeof task.text === "string" &&
+          task.text.trim().length > 0 &&
+          typeof task.completed === "boolean"
+        );
+      } catch {
+        return [];
+      }
+    }
+
+    function saveTasks(nextTasks) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(nextTasks));
+        tasks = nextTasks;
+        return true;
+      } catch {
+        showMessage("Could not save changes in this browser. Your current list is unchanged.");
+        return false;
+      }
+    }
+
+    function showMessage(text) {
+      message.textContent = text;
+    }
+
+    function render() {
+      list.replaceChildren();
+      emptyState.hidden = tasks.length > 0;
+
+      for (const task of tasks) {
+        const item = document.createElement("li");
+        item.className = task.completed ? "task done" : "task";
+
+        const checkbox = document.createElement("input");
+        checkbox.type = "checkbox";
+        checkbox.checked = task.completed;
+        checkbox.setAttribute("aria-label", `Mark "${task.text}" complete`);
+        checkbox.addEventListener("change", () => {
+          const updated = tasks.map(current =>
+            current.id === task.id
+              ? { ...current, completed: checkbox.checked }
+              : current
+          );
+          if (saveTasks(updated)) {
+            showMessage("");
+            render();
+          } else {
+            checkbox.checked = task.completed;
+          }
+        });
+
+        const text = document.createElement("span");
+        text.className = "task-text";
+        text.textContent = task.text;
+
+        const deleteButton = document.createElement("button");
+        deleteButton.type = "button";
+        deleteButton.className = "delete-button";
+        deleteButton.textContent = "Delete";
+        deleteButton.setAttribute("aria-label", `Delete "${task.text}"`);
+        deleteButton.addEventListener("click", () => {
+          const updated = tasks.filter(current => current.id !== task.id);
+          if (saveTasks(updated)) {
+            showMessage("");
+            render();
+          }
+        });
+
+        item.append(checkbox, text, deleteButton);
+        list.append(item);
+      }
+    }
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+
+      const text = input.value.trim();
+      if (!text) {
+        showMessage("Please enter a task before adding it.");
+        input.focus();
+        return;
+      }
+
+      const newTask = {
+        id: `${Date.now()}-${Math.random().toString(16).slice(2)}`,
+        text,
+        completed: false
+      };
+
+      if (saveTasks([...tasks, newTask])) {
+        input.value = "";
+        showMessage("");
+        render();
+        input.focus();
+      }
+    });
+
+    render();
+  </script>
+</body>
+</html>
+```
+
+### Save and open it
+
+1. Open a plain-text editor, such as Notepad on Windows or TextEdit on Mac. In TextEdit, choose **Format → Make Plain Text** first.
+2. Copy all the code above into the editor.
+3. Choose **Save As** and name the file `index.html`. If the editor asks about the file extension, keep `.html`.
+4. Find the saved file and double-click it. It should open in your default web browser.
+
+### Check the main functions
+
+- Type a task and select **Add task**. It appears in the list.
+- Try submitting an empty field or spaces only. A visible message asks you to enter a task.
+- Select the checkbox to mark a task complete. Its text gets crossed out.
+- Select **Delete** to remove a task.
+- Refresh the page. Your tasks should still be there in the same browser.
+
+**Storage note:** The list is saved in the browser’s local storage on your device. It does not sync to other browsers or devices, and clearing browser data may erase it.
+
+### Change the main heading
+
+In the code, find this line:
+
+```html
+<h1>My To-Do List</h1>
+```
+
+Replace `My To-Do List` with your preferred heading, keeping the `<h1>` and `</h1>` parts. Save the file and refresh the browser tab to see the change.
+
+**Plain-language terms:** HTML provides the page’s content, CSS controls its appearance, and JavaScript makes the buttons and task list work. The browser’s local storage is a small space on your device where this page remembers the list.

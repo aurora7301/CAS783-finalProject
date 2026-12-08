@@ -1,0 +1,387 @@
+## Complete `index.html`
+
+Copy everything in this code block into a plain text editor and save it as `index.html`.
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weighted Grade Calculator</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #202b3c;
+      background: #f3f6fa;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 32px 16px;
+    }
+
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 28px;
+      background: white;
+      border: 1px solid #dbe2eb;
+      border-radius: 14px;
+      box-shadow: 0 8px 28px #26344a12;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 1.8rem;
+    }
+
+    .intro {
+      margin: 0 0 24px;
+      color: #536176;
+      line-height: 1.5;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 440px;
+    }
+
+    th, td {
+      padding: 10px 8px;
+      text-align: left;
+      border-bottom: 1px solid #e5eaf0;
+    }
+
+    th {
+      color: #46556b;
+      font-size: 0.9rem;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #b9c4d2;
+      border-radius: 7px;
+      font: inherit;
+    }
+
+    input:focus {
+      outline: 3px solid #bdd8ff;
+      border-color: #2874d0;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    button {
+      border: 0;
+      border-radius: 7px;
+      padding: 10px 15px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:focus-visible {
+      outline: 3px solid #8bbcff;
+      outline-offset: 2px;
+    }
+
+    .primary {
+      color: white;
+      background: #1769c2;
+    }
+
+    .secondary {
+      color: #18395e;
+      background: #e8f1fb;
+    }
+
+    .remove {
+      color: #8a2630;
+      background: #fff0f1;
+      padding: 8px 10px;
+    }
+
+    .message {
+      display: none;
+      margin-top: 20px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      line-height: 1.45;
+    }
+
+    .message.error, .message.warning {
+      display: block;
+      color: #70252a;
+      background: #fff0f0;
+      border: 1px solid #f0c3c5;
+    }
+
+    .message.success {
+      display: block;
+      color: #185334;
+      background: #eaf7ef;
+      border: 1px solid #b8e0c7;
+    }
+
+    .result {
+      margin-top: 20px;
+      padding: 18px;
+      background: #f2f7fd;
+      border-radius: 9px;
+    }
+
+    .result[hidden] {
+      display: none;
+    }
+
+    .result strong {
+      font-size: 1.7rem;
+    }
+
+    .result p {
+      margin: 5px 0 0;
+      color: #536176;
+    }
+
+    .help {
+      margin: 20px 0 0;
+      color: #536176;
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 520px) {
+      body {
+        padding: 16px 10px;
+      }
+
+      main {
+        padding: 20px 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Weighted Grade Calculator</h1>
+    <p class="intro">
+      Enter each mark and its percentage weight. Weights must add up to exactly
+      100% before a final grade can be shown.
+    </p>
+
+    <form id="grade-form" novalidate>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Assessment</th>
+              <th scope="col">Mark (0–100)</th>
+              <th scope="col">Weight (0–100%)</th>
+              <th scope="col"><span class="visually-hidden">Remove row</span></th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+
+      <div class="actions">
+        <button class="secondary" type="button" id="add-row">Add assessment</button>
+        <button class="primary" type="submit">Calculate grade</button>
+      </div>
+    </form>
+
+    <div id="message" class="message" role="status" aria-live="polite"></div>
+
+    <section id="result" class="result" aria-live="polite" hidden>
+      <div>Weighted final grade</div>
+      <strong id="grade-value"></strong>
+      <p id="grade-detail"></p>
+    </section>
+
+    <p class="help">
+      A weighted grade is the sum of each mark multiplied by its share of the
+      course grade. For example, a mark of 80 with a weight of 25% contributes
+      20 points to the final grade.
+    </p>
+  </main>
+
+  <script>
+    const rowsElement = document.getElementById("rows");
+    const form = document.getElementById("grade-form");
+    const message = document.getElementById("message");
+    const result = document.getElementById("result");
+    const gradeValue = document.getElementById("grade-value");
+    const gradeDetail = document.getElementById("grade-detail");
+
+    function addRow(mark = "", weight = "") {
+      const row = document.createElement("tr");
+      const number = rowsElement.children.length + 1;
+
+      row.innerHTML = `
+        <td>Assessment ${number}</td>
+        <td><input type="number" min="0" max="100" step="any"
+          aria-label="Assessment ${number} mark" placeholder="e.g. 85"></td>
+        <td><input type="number" min="0" max="100" step="any"
+          aria-label="Assessment ${number} weight" placeholder="e.g. 30"></td>
+        <td><button class="remove" type="button" aria-label="Remove assessment ${number}">Remove</button></td>
+      `;
+
+      const inputs = row.querySelectorAll("input");
+      inputs[0].value = mark;
+      inputs[1].value = weight;
+
+      row.querySelector(".remove").addEventListener("click", () => {
+        if (rowsElement.children.length <= 2) {
+          showMessage("Keep at least two assessments. Add another row before removing this one.", "error");
+          return;
+        }
+        row.remove();
+        renumberRows();
+        clearResult();
+        clearMessage();
+      });
+
+      row.querySelectorAll("input").forEach(input => {
+        input.addEventListener("input", () => {
+          clearResult();
+          clearMessage();
+        });
+      });
+
+      rowsElement.appendChild(row);
+    }
+
+    function renumberRows() {
+      Array.from(rowsElement.children).forEach((row, index) => {
+        const number = index + 1;
+        row.cells[0].textContent = `Assessment ${number}`;
+        row.querySelectorAll("input")[0].setAttribute("aria-label", `Assessment ${number} mark`);
+        row.querySelectorAll("input")[1].setAttribute("aria-label", `Assessment ${number} weight`);
+        row.querySelector("button").setAttribute("aria-label", `Remove assessment ${number}`);
+      });
+    }
+
+    function showMessage(text, type) {
+      message.textContent = text;
+      message.className = `message ${type}`;
+    }
+
+    function clearMessage() {
+      message.textContent = "";
+      message.className = "message";
+    }
+
+    function clearResult() {
+      result.hidden = true;
+      gradeValue.textContent = "";
+      gradeDetail.textContent = "";
+    }
+
+    document.getElementById("add-row").addEventListener("click", () => {
+      addRow();
+      clearResult();
+      clearMessage();
+    });
+
+    form.addEventListener("submit", event => {
+      event.preventDefault();
+      clearResult();
+      clearMessage();
+
+      const currentRows = Array.from(rowsElement.children);
+      if (currentRows.length < 2) {
+        showMessage("Add at least two assessments.", "error");
+        return;
+      }
+
+      let totalWeight = 0;
+      let weightedTotal = 0;
+
+      for (let index = 0; index < currentRows.length; index++) {
+        const rowNumber = index + 1;
+        const [markInput, weightInput] = currentRows[index].querySelectorAll("input");
+        const markText = markInput.value.trim();
+        const weightText = weightInput.value.trim();
+
+        if (markText === "" || weightText === "") {
+          showMessage(`Assessment ${rowNumber}: enter both a mark and a weight.`, "error");
+          (markText === "" ? markInput : weightInput).focus();
+          return;
+        }
+
+        const mark = Number(markText);
+        const weight = Number(weightText);
+
+        if (!Number.isFinite(mark) || mark < 0 || mark > 100) {
+          showMessage(`Assessment ${rowNumber}: mark must be a number from 0 to 100.`, "error");
+          markInput.focus();
+          return;
+        }
+
+        if (!Number.isFinite(weight) || weight < 0 || weight > 100) {
+          showMessage(`Assessment ${rowNumber}: weight must be a number from 0 to 100.`, "error");
+          weightInput.focus();
+          return;
+        }
+
+        totalWeight += weight;
+        weightedTotal += mark * weight / 100;
+      }
+
+      if (Math.abs(totalWeight - 100) > 1e-9) {
+        showMessage(
+          `The weights total ${Number(totalWeight.toFixed(6))}%, not 100%. Adjust the weights to total exactly 100% before calculating a final grade.`,
+          "warning"
+        );
+        return;
+      }
+
+      const finalGrade = weightedTotal;
+      gradeValue.textContent = `${finalGrade.toFixed(2)}%`;
+      gradeDetail.textContent = "The assessment weights total 100%.";
+      result.hidden = false;
+      showMessage("Grade calculated successfully.", "success");
+    });
+
+    addRow();
+    addRow();
+  </script>
+</body>
+</html>
+```
+
+## Beginner guide
+
+1. Open a plain text editor, such as Notepad.
+2. Copy the HTML above into it.
+3. Choose **File → Save As**. Name the file `index.html`. If the editor asks for a file type, choose **All Files**. If it asks for an encoding, choose **UTF-8**.
+4. Find the saved file and double-click it. It should open in your web browser.
+
+To check the main functions, enter marks such as `80` and `90`, and weights such as `40` and `60`. Select **Calculate grade**; the result should be `86.00%`. Change a mark and calculate again. Try a blank value or a weight total other than 100%; you should see a message and no final grade. Use **Add assessment** to add a row.
+
+To change the main heading, open `index.html` in your text editor and find:
+
+```html
+<h1>Weighted Grade Calculator</h1>
+```
+
+Replace the words between `<h1>` and `</h1>`, save the file, and refresh the browser.
+
+**Plain-language terms:** HTML gives the page its content and structure; CSS controls its appearance; JavaScript makes the calculator respond to your entries and calculate the result. A percentage weight is how much an assessment counts toward the overall grade.

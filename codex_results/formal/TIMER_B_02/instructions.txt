@@ -1,0 +1,34 @@
+**Assumptions:** The timer runs only while the page is open. Pausing preserves the time remaining; resetting restores the entered duration and stops the timer. If you enter a new duration while the timer is running, it takes effect when you press **Start** or **Reset**.
+
+Save the following as `index.html`, then open that file in a browser. The HTML, CSS, and JavaScript are all included in one file, and it makes no network requests.
+
+
+
+
+### Save and open it
+
+1. Open a plain-text editor, such as Notepad.
+2. Copy the complete code above and paste it into a new document.
+3. Choose **File → Save As**. Name the file `index.html`. If asked for a file type, choose **All files** so it does not become `index.html.txt`.
+4. Find the saved file and double-click it. It should open in your usual web browser.
+
+### Check the main functions
+
+- Enter `5` and click **Start**. The display should count down.
+- Click **Pause**, wait a moment, then click **Resume**. The countdown should continue from where it paused.
+- Enter `8` and click **Reset**. The display should return to `00:08` and remain stopped.
+- Try `0`, `-2`, or `1.5`. A visible message should ask for a positive whole number; the timer’s existing value is left intact.
+
+The displayed time uses **minutes:seconds**; for example, `01:30` means one minute and thirty seconds.
+
+### Change the main heading
+
+In the code, find:
+
+```html
+<h1>Study Countdown</h1>
+```
+
+Replace `Study Countdown` with the heading you want, keeping the `<h1>` and `</h1>` parts. Save the file and reopen it in your browser (or refresh the page).
+
+**Plain-language terms:** HTML is the page’s content and structure, CSS controls how it looks, and JavaScript makes the buttons and countdown work. A browser is an app such as Chrome, Edge, Firefox, or Safari.

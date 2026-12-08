@@ -1,0 +1,33 @@
+## Complete `index.html`
+
+Copy everything in this code block into a plain text editor and save it as `index.html`.
+
+
+
+
+## Save and open it
+
+1. Open a plain text editor such as Notepad.
+2. Copy the complete code above and paste it into a new document.
+3. Choose **File → Save As**. Name the file `index.html`. If asked for a file type, select **All Files**; save it as UTF-8 if that option appears.
+4. Find the saved file and double-click it. It should open in your web browser.
+
+The app runs locally in the browser and makes no network requests. Entries stay in memory while the page is open; refreshing or closing the page clears them.
+
+## Check the main functions
+
+- Add `Groceries` with amount `12.50`. It should appear in the list and the total should show `$12.50`.
+- Add another expense, such as `Bus` with amount `3`. The total should become `$15.50`.
+- Try submitting an empty description, an empty amount, or an amount such as `abc`. The app displays an error and leaves existing entries and the total unchanged.
+
+## Change the main heading
+
+In the code, find:
+
+```html
+<h1>Expense Tracker</h1>
+```
+
+Replace `Expense Tracker` with your heading, then save the file and refresh the browser page.
+
+**Plain-language terms:** HTML provides the page structure, CSS controls its appearance, and JavaScript makes the form and total work. They are all included in this single file.

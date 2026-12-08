@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Expense Tracker</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #1d2939;
+      background: #f3f6fa;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 32px 16px;
+    }
+
+    main {
+      max-width: 620px;
+      margin: 0 auto;
+      padding: 28px;
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 8px 28px #172b4d14;
+    }
+
+    h1 { margin: 0 0 8px; font-size: 1.8rem; }
+    .intro { margin: 0 0 24px; color: #566579; }
+
+    form { display: grid; gap: 14px; }
+
+    label { display: grid; gap: 6px; font-weight: 700; }
+
+    input {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid #c9d2df;
+      border-radius: 7px;
+      font: inherit;
+    }
+
+    input:focus {
+      outline: 3px solid #a8c7ff;
+      border-color: #316bd6;
+    }
+
+    .hint { color: #64748b; font-size: 0.88rem; font-weight: 400; }
+
+    button {
+      padding: 12px 16px;
+      border: 0;
+      border-radius: 7px;
+      background: #245dc1;
+      color: white;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:hover { background: #194b9f; }
+
+    .message {
+      min-height: 1.4em;
+      margin: 14px 0 0;
+      color: #b42318;
+      font-weight: 700;
+    }
+
+    .message.success { color: #18794e; }
+
+    .summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin: 24px 0 12px;
+      padding: 16px;
+      border-radius: 9px;
+      background: #edf4ff;
+    }
+
+    .summary strong { font-size: 1.35rem; }
+
+    h2 { margin: 22px 0 10px; font-size: 1.15rem; }
+
+    ul { list-style: none; margin: 0; padding: 0; }
+
+    li {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 13px 2px;
+      border-bottom: 1px solid #e7ebf0;
+      overflow-wrap: anywhere;
+    }
+
+    .amount { white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .refund { color: #18794e; }
+    .empty { color: #64748b; padding: 12px 2px; }
+
+    @media (max-width: 480px) {
+      main { padding: 22px 18px; }
+      body { padding: 18px 10px; }
+      .summary { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Expense Tracker</h1>
+    <p class="intro">Record expenses and refunds to see your running total.</p>
+
+    <form id="expense-form" novalidate>
+      <label for="description">
+        Description
+        <input id="description" name="description" type="text"
+               placeholder="For example, Groceries" autocomplete="off">
+      </label>
+
+      <label for="amount">
+        Amount
+        <span class="hint">Use a negative number for a refund, such as -12.50.</span>
+        <input id="amount" name="amount" type="text" inputmode="decimal"
+               placeholder="For example, 24.99">
+      </label>
+
+      <button type="submit">Add entry</button>
+    </form>
+
+    <p id="message" class="message" role="status" aria-live="polite"></p>
+
+    <section class="summary" aria-label="Expense total">
+      <span>Total</span>
+      <strong id="total">$0.00</strong>
+    </section>
+
+    <section aria-labelledby="entries-heading">
+      <h2 id="entries-heading">Entries</h2>
+      <ul id="entries">
+        <li class="empty">No entries yet.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script>
+    "use strict";
+
+    const form = document.getElementById("expense-form");
+    const descriptionInput = document.getElementById("description");
+    const amountInput = document.getElementById("amount");
+    const message = document.getElementById("message");
+    const entriesList = document.getElementById("entries");
+    const totalDisplay = document.getElementById("total");
+
+    // Entries stay in memory while this page is open.
+    const entries = [];
+
+    function formatMoney(amount) {
+      return new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: "USD"
+      }).format(amount);
+    }
+
+    function showMessage(text, isSuccess) {
+      message.textContent = text;
+      message.classList.toggle("success", isSuccess);
+    }
+
+    function renderEntries() {
+      entriesList.replaceChildren();
+
+      if (entries.length === 0) {
+        const emptyItem = document.createElement("li");
+        emptyItem.className = "empty";
+        emptyItem.textContent = "No entries yet.";
+        entriesList.appendChild(emptyItem);
+        totalDisplay.textContent = formatMoney(0);
+        return;
+      }
+
+      let total = 0;
+
+      for (const entry of entries) {
+        total += entry.amount;
+
+        const item = document.createElement("li");
+        const description = document.createElement("span");
+        const amount = document.createElement("span");
+
+        description.textContent = entry.description;
+        amount.textContent = formatMoney(entry.amount);
+        amount.className = entry.amount < 0 ? "amount refund" : "amount";
+
+        item.append(description, amount);
+        entriesList.appendChild(item);
+      }
+
+      totalDisplay.textContent = formatMoney(total);
+    }
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const description = descriptionInput.value.trim();
+      const amountText = amountInput.value.trim();
+
+      if (description === "") {
+        showMessage("Enter a description before adding an entry.", false);
+        descriptionInput.focus();
+        return;
+      }
+
+      if (amountText === "") {
+        showMessage("Enter an amount before adding an entry.", false);
+        amountInput.focus();
+        return;
+      }
+
+      // Accept ordinary decimal numbers, including negative refunds.
+      // Reject commas, currency symbols, and other non-numeric text.
+      const numberPattern = /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/;
+
+      if (!numberPattern.test(amountText)) {
+        showMessage("Enter a valid number, such as 12, 12.50, or -12.50.", false);
+        amountInput.focus();
+        return;
+      }
+
+      const amount = Number(amountText);
+
+      if (!Number.isFinite(amount)) {
+        showMessage("That amount is too large to use. Enter a smaller number.", false);
+        amountInput.focus();
+        return;
+      }
+
+      // Change the data only after every field has passed validation.
+      entries.push({ description: description, amount: amount });
+      renderEntries();
+      form.reset();
+      showMessage("Entry added.", true);
+      descriptionInput.focus();
+    });
+  </script>
+</body>
+</html>

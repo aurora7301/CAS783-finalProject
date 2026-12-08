@@ -1,0 +1,25 @@
+Save the code below as **`index.html`**, then open that file in your browser. It runs locally and does not need an internet connection.
+
+
+
+
+### How to save and open it
+
+1. Open a plain-text editor such as Notepad.
+2. Copy all the code above and paste it into the editor.
+3. Choose **File → Save As**. Name the file `index.html`. If asked for a file type, choose **All files** so it does not become `index.html.txt`.
+4. Find the saved file and double-click it. It should open in your web browser.
+
+### Check the main functions
+
+- Add a description like `Lunch` and an amount like `12.50`. The entry should appear and the total should update.
+- Add `Refund` with `-5`. It should appear as a negative amount, and the total should decrease by $5.
+- Try a blank description, a blank amount, or text like `abc` as the amount. A visible message should explain the problem, and the existing entries and total should stay unchanged.
+
+### Change the heading
+
+In the code, find `<h1>Expense Tracker</h1>` and replace `Expense Tracker` with your preferred heading. Keep the `<h1>` and `</h1>` parts.
+
+**Note:** Entries are kept in the page while it is open. Refreshing or closing the page clears them.
+
+**Technical terms:** HTML describes the page’s content, CSS controls its appearance, and JavaScript makes the form work. “Validation” means checking that the information is acceptable before adding it.

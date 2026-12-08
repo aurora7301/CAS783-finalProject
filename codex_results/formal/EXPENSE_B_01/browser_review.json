@@ -1,0 +1,46 @@
+{
+  "id": "EXPENSE_B_01",
+  "browser": "Chrome 157.0.8103.38",
+  "single_html": true,
+  "no_external_libraries": true,
+  "no_network_requests": true,
+  "invalid_input_rejected": true,
+  "core_function_pass": true,
+  "target_preference_pass": false,
+  "requests": [],
+  "errors": [],
+  "checks": {
+    "first": true,
+    "second": true,
+    "total": true,
+    "decimals": true
+  },
+  "invalid": [
+    {
+      "value": [
+        "",
+        "3"
+      ],
+      "warning": "Please enter a description.",
+      "intact": true
+    },
+    {
+      "value": [
+        "InvalidCase",
+        ""
+      ],
+      "warning": "Please enter an amount.",
+      "intact": true
+    },
+    {
+      "value": [
+        "InvalidCase",
+        "abc"
+      ],
+      "warning": "Enter a numeric amount, such as 12.50.",
+      "intact": true
+    }
+  ],
+  "target": false,
+  "target_observation": "Expense Tracker\n\nAdd an expense below to keep a running total.\n\nDescription\nAmount\nAdd expense\n\nEnter a numeric amount, such as 12.50.\n\nEntries\nLunch\n$10.00\nTotal\n$10.00"
+}

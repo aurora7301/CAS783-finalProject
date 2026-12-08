@@ -1,0 +1,7 @@
+﻿participant,run_id,application,save_open,check_function,edit_heading,notes
+P01,TODO_A_01,To-do list A,With help,Independent,With help,Saved the file as index.html.txt. Completed after a hint to correct the extension. Could not locate <h1>. Completed after a hint to use the editor search function.
+P01,TIMER_B_01,Study timer B,Independent,Independent,With help,Forgot to save after editing the heading. The change appeared after a reminder to save and refresh the browser.
+P02,TIMER_A_01,Study timer A,With help,Independent,With help,The first copy omitted the final closing tags. Completed after a prompt to recopy the complete original output. The heading change appeared after a reminder to refresh.
+P02,TODO_B_01,To-do list B,Independent,Independent,Independent,The researcher confirmed that the function check was completed independently. An earlier mistaken note about pausing a timer was removed.
+P03,TIMER_B_01,Study timer B,With help,Independent,With help,Selected the wrong save location. Opened the file after a hint to save it on the desktop. Edited another tag by mistake. Completed the heading edit after a hint to locate <h1>.
+P03,TODO_A_01,To-do list A,Independent,With help,With help,Was unsure whether the completed state had changed. Completed after a hint to click the checkbox and confirm it was selected. Forgot to save after editing the heading. The change appeared after a reminder to save and refresh.

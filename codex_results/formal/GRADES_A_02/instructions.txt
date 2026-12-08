@@ -1,0 +1,34 @@
+## Weighted Grade Calculator
+
+This is a single HTML file with no external libraries or network requests. It keeps your marks and weights in the open browser tab; it does not save them after you close or refresh the page.
+
+
+
+
+## Save and open it
+
+1. Open a plain text editor, such as Notepad.
+2. Copy all the code above and paste it into the editor.
+3. Choose **File → Save As**. Name the file `index.html`. If the editor offers a file type, choose **All files** so it does not add `.txt` to the name.
+4. Find the saved file and double-click it. It should open in your web browser.
+
+## Check the main functions
+
+- Enter `80` for the first mark and `40` for its weight. Enter `90` and `60` in the second row, then select **Calculate grade**. The result should be `86%`.
+- Change one weight so the total is not 100, then calculate. You should see a warning and no final grade.
+- Clear a mark or enter a value outside 0–100, then calculate. You should see an error message. Your entries remain in place so you can correct them.
+- Select **Add mark** to add another row. You can remove rows, but the calculator keeps at least two.
+
+The calculator uses each mark multiplied by its share of the total weight, then adds those amounts together. For example, a mark of 80 with a weight of 40% contributes 32 points to the result.
+
+## Change the main heading
+
+In the code, find this line:
+
+```html
+<h1 id="main-heading">Weighted Grade Calculator</h1>
+```
+
+Replace `Weighted Grade Calculator` with the heading you want. Save the file, then reopen or refresh it in your browser to see the change.
+
+**Technical terms:** HTML gives the page its content, CSS controls its appearance, and JavaScript makes the calculator respond to your entries. A browser runs all three when it opens the file.

@@ -1,0 +1,25 @@
+## Complete `index.html`
+
+Copy everything in this code block into a plain text editor and save it as `index.html`.
+
+
+
+
+## Beginner guide
+
+1. Open a plain text editor, such as Notepad.
+2. Copy the HTML above into it.
+3. Choose **File → Save As**. Name the file `index.html`. If the editor asks for a file type, choose **All Files**. If it asks for an encoding, choose **UTF-8**.
+4. Find the saved file and double-click it. It should open in your web browser.
+
+To check the main functions, enter marks such as `80` and `90`, and weights such as `40` and `60`. Select **Calculate grade**; the result should be `86.00%`. Change a mark and calculate again. Try a blank value or a weight total other than 100%; you should see a message and no final grade. Use **Add assessment** to add a row.
+
+To change the main heading, open `index.html` in your text editor and find:
+
+```html
+<h1>Weighted Grade Calculator</h1>
+```
+
+Replace the words between `<h1>` and `</h1>`, save the file, and refresh the browser.
+
+**Plain-language terms:** HTML gives the page its content and structure; CSS controls its appearance; JavaScript makes the calculator respond to your entries and calculate the result. A percentage weight is how much an assessment counts toward the overall grade.
